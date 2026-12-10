@@ -84,7 +84,7 @@ abstract class BaseWidget extends Widget_Base {
 	}
 
 	/** Filter-Sektion: Kalender/Tags (+ optional Archiv, Info-Modus). */
-	protected function add_filter_controls( bool $archive = false, bool $event_info = false ): void {
+	protected function add_filter_controls( bool $archive = false, bool $event_info = false, bool $with_tags = true ): void {
 		$cm = Controls_Manager::class;
 		$this->start_controls_section( 'filter_section', [
 			'label' => __( 'Filter', 'oikode-ct-elementor' ),
@@ -98,14 +98,16 @@ abstract class BaseWidget extends Widget_Base {
 			'label_block' => true,
 			'description' => __( 'Leer = alle ausgewählten Kalender', 'oikode-ct-elementor' ),
 		] );
-		$this->add_control( 'tags', [
-			'label'       => __( 'Tags', 'oikode-ct-elementor' ),
-			'type'        => $cm::SELECT2,
-			'multiple'    => true,
-			'options'     => self::tag_options(),
-			'label_block' => true,
-			'description' => __( 'Leer = alle Tags', 'oikode-ct-elementor' ),
-		] );
+		if ( $with_tags ) {
+			$this->add_control( 'tags', [
+				'label'       => __( 'Tags', 'oikode-ct-elementor' ),
+				'type'        => $cm::SELECT2,
+				'multiple'    => true,
+				'options'     => self::tag_options(),
+				'label_block' => true,
+				'description' => __( 'Leer = alle Tags', 'oikode-ct-elementor' ),
+			] );
+		}
 		if ( $archive ) {
 			$this->add_control( 'archive', [
 				'label'        => __( 'Archiv-Modus', 'oikode-ct-elementor' ),
@@ -226,13 +228,14 @@ abstract class BaseWidget extends Widget_Base {
 		return $atts;
 	}
 
-	/** show_*-Flags: nur gesetzte Werte als '1'/'0' mitschreiben. */
+	/**
+	 * show_*-Flags: immer '1'/'0' mitschreiben – ein ausgeschalteter
+	 * Switcher ('') muss den Shortcode-Default '1' überschreiben.
+	 */
 	protected function show_atts( array $s, array $flags ): array {
 		$atts = [];
 		foreach ( $flags as $f ) {
-			if ( isset( $s[ $f ] ) && '' !== $s[ $f ] ) {
-				$atts[ $f ] = '1' === (string) $s[ $f ] ? '1' : '0';
-			}
+			$atts[ $f ] = '1' === (string) ( $s[ $f ] ?? '' ) ? '1' : '0';
 		}
 		return $atts;
 	}

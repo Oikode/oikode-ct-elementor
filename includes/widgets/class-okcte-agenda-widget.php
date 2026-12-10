@@ -69,7 +69,7 @@ class AgendaWidget extends BaseWidget {
 		] );
 		$this->end_controls_section();
 
-		$this->add_filter_controls();
+		$this->add_filter_controls( false, false, false );
 		$this->add_show_controls( [
 			'show_title'        => __( 'Kopfzeile (Titel + Datum)', 'oikode-ct-elementor' ),
 			'show_times'        => __( 'Uhrzeiten', 'oikode-ct-elementor' ),
@@ -92,7 +92,7 @@ class AgendaWidget extends BaseWidget {
 			'types'         => $types,
 			'only'          => (string) ( $s['only'] ?? '' ),
 			'exclude'       => (string) ( $s['exclude'] ?? '' ),
-			'global_filter' => (string) ( $s['global_filter'] ?? '' ),
+			'global_filter' => '1' === (string) ( $s['global_filter'] ?? '1' ) ? '1' : '0',
 		],
 			$this->filter_atts( $s ),
 			$this->show_atts( $s, [ 'show_title', 'show_times', 'show_songs', 'show_song_details', 'show_before', 'show_headers', 'show_note', 'show_duration' ] ),

@@ -363,7 +363,7 @@ class LegacyEventsWidget extends Widget_Base {
 			default:
 				$sc = 'okcts_events';
 				$put( 'style', $s['style'] );
-				$put( 'month_separator', $s['month_separator'] );
+				$atts['month_separator'] = '1' === (string) ( $s['month_separator'] ?? '1' ) ? '1' : '0';
 				break;
 		}
 
@@ -379,9 +379,11 @@ class LegacyEventsWidget extends Widget_Base {
 		if ( in_array( $v, [ 'list', 'grid', 'calendar' ], true ) ) {
 			$put( 'event_info', $s['event_info'] );
 		}
-		foreach ( [ 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info' ] as $flag ) {
-			if ( isset( $s[ $flag ] ) && '' !== $s[ $flag ] ) {
-				$atts[ $flag ] = '1' === (string) $s[ $flag ] ? '1' : '0';
+		// show_* nur auswerten, wo die Controls sichtbar sind (in event/
+		// countdown-Ansichten ausgeblendet -> dort Shortcode-Defaults lassen).
+		if ( ! in_array( $v, [ 'event', 'countdown' ], true ) ) {
+			foreach ( [ 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info' ] as $flag ) {
+				$atts[ $flag ] = '1' === (string) ( $s[ $flag ] ?? '' ) ? '1' : '0';
 			}
 		}
 		$put( 'color_mode', $s['color_mode'] );

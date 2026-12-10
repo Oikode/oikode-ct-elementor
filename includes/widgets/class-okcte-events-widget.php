@@ -68,7 +68,7 @@ class EventsWidget extends BaseWidget {
 		$this->echo_sc( 'okcts_events', array_merge( [
 			'style'           => (string) ( $s['style'] ?? 'modern' ),
 			'limit'           => (int) ( $s['limit'] ?? 5 ),
-			'month_separator' => (string) ( $s['month_separator'] ?? '' ),
+			'month_separator' => '1' === (string) ( $s['month_separator'] ?? '1' ) ? '1' : '0',
 			'event_info'      => (string) ( $s['event_info'] ?? '' ),
 		],
 			$this->filter_atts( $s ),

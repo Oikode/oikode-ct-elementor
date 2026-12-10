@@ -3,7 +3,7 @@ Contributors: oikode
 Tags: churchtools, elementor, events, calendar
 Requires at least: 6.4
 Requires PHP: 8.2
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv3 or later
 
 Elementor-Widget für die Oikode ChurchTools Integration Suite. Rendert über die öffentlichen okcts_*-Shortcodes.
@@ -17,6 +17,11 @@ Alle rendern über die öffentlichen okcts_*-Shortcodes der Suite.
 Benötigt: Elementor + Oikode ChurchTools Integration Suite (aktiv).
 
 == Changelog ==
+
+= 0.3.1 =
+* Fix: ausgeschaltete Anzeige-Schalter (show_*, Monats-Trenner, globale Freigabeliste) hatten keine Wirkung – leerer Switcher-Wert wurde verworfen und der Shortcode-Default '1' galt weiter. Jetzt wird explizit '0' übergeben
+* Fix: Ablauf-Widget zeigte einen Tags-Filter, den okcts_agenda nicht unterstützt – entfernt
+* Legacy-Widget: show_* nur dort erzwingen, wo die Controls sichtbar sind
 
 = 0.3.0 =
 * Widget-Aufteilung wie Gutenberg: 8 einzelne Widgets (Termine, Raster, Kalender, Termin, Karussell, Countdown, Ablauf, Gruppen)
