@@ -123,10 +123,11 @@ class EventsWidget extends Widget_Base {
 		] );
 
 		$this->add_control( 'event_id', [
-			'label'       => __( 'Termin-ID', 'oikode-ct-elementor' ),
-			'type'        => $cm::NUMBER,
-			'default'     => 0,
-			'description' => __( '0 = nächster passender Termin', 'oikode-ct-elementor' ),
+			'label'       => __( 'Termin', 'oikode-ct-elementor' ),
+			'type'        => $cm::SELECT2,
+			'options'     => [ '0' => __( 'Automatisch (nächster Termin)', 'oikode-ct-elementor' ) ] + self::event_options(),
+			'default'     => '0',
+			'label_block' => true,
 			'condition'   => [ 'view_type' => [ 'event', 'countdown' ] ],
 		] );
 
@@ -163,13 +164,20 @@ class EventsWidget extends Widget_Base {
 		] );
 
 		$this->add_control( 'calendar', [
-			'label'       => __( 'Kalender-IDs', 'oikode-ct-elementor' ),
-			'type'        => $cm::TEXT,
-			'description' => __( 'Kommagetrennt, leer = alle ausgewählten', 'oikode-ct-elementor' ),
+			'label'       => __( 'Kalender', 'oikode-ct-elementor' ),
+			'type'        => $cm::SELECT2,
+			'multiple'    => true,
+			'options'     => self::calendar_options(),
+			'label_block' => true,
+			'description' => __( 'Leer = alle ausgewählten Kalender', 'oikode-ct-elementor' ),
 		] );
 		$this->add_control( 'tags', [
-			'label' => __( 'Tags', 'oikode-ct-elementor' ),
-			'type'  => $cm::TEXT,
+			'label'       => __( 'Tags', 'oikode-ct-elementor' ),
+			'type'        => $cm::SELECT2,
+			'multiple'    => true,
+			'options'     => self::tag_options(),
+			'label_block' => true,
+			'description' => __( 'Leer = alle Tags', 'oikode-ct-elementor' ),
 		] );
 		$this->add_control( 'archive', [
 			'label'        => __( 'Archiv-Modus', 'oikode-ct-elementor' ),
@@ -270,6 +278,40 @@ class EventsWidget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
+	/* ---------------------------------------------------------------
+	 * Optionsquellen: Public-API der Suite (KONZEPT §5), keine Internals.
+	 * ------------------------------------------------------------- */
+
+	private static function calendar_options(): array {
+		$out = [];
+		if ( function_exists( 'okcts_get_calendars' ) ) {
+			foreach ( okcts_get_calendars() as $c ) {
+				$out[ $c['id'] ] = $c['name'];
+			}
+		}
+		return $out;
+	}
+
+	private static function tag_options(): array {
+		$out = [];
+		if ( function_exists( 'okcts_get_event_tags' ) ) {
+			foreach ( okcts_get_event_tags() as $t ) {
+				$out[ $t ] = $t;
+			}
+		}
+		return $out;
+	}
+
+	private static function event_options(): array {
+		$out = [];
+		if ( function_exists( 'okcts_get_upcoming_events' ) ) {
+			foreach ( okcts_get_upcoming_events() as $e ) {
+				$out[ (string) $e['id'] ] = $e['label'];
+			}
+		}
+		return $out;
+	}
+
 	/**
 	 * Baut aus den Widget-Settings den okcts_*-Shortcode und rendert ihn.
 	 */
@@ -325,8 +367,9 @@ class EventsWidget extends Widget_Base {
 		if ( '1' === (string) ( $s['archive'] ?? '' ) ) {
 			$atts['archive'] = '1';
 		}
-		$put( 'calendar', $s['calendar'] );
-		$put( 'tags', $s['tags'] );
+		// SELECT2-Multiple liefert Arrays -> kommagetrennt wie im Shortcode.
+		$put( 'calendar', is_array( $s['calendar'] ?? null ) ? implode( ',', $s['calendar'] ) : ( $s['calendar'] ?? '' ) );
+		$put( 'tags', is_array( $s['tags'] ?? null ) ? implode( ',', $s['tags'] ) : ( $s['tags'] ?? '' ) );
 		if ( in_array( $v, [ 'list', 'grid', 'calendar' ], true ) ) {
 			$put( 'event_info', $s['event_info'] );
 		}
