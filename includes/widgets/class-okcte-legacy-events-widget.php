@@ -1,30 +1,36 @@
 <?php
 /**
- * EventsWidget: Ein Elementor-Widget für alle okcts_*-Ansichten.
- * Rendert ausschließlich über do_shortcode() (Public-API, §2a).
+ * LegacyEventsWidget: kombiniertes Widget aller okcts_*-Ansichten (v0.1/v0.2).
+ * Bleibt für bestehende Seiten registriert, ist aber im Panel versteckt –
+ * Neuanlage über die getrennten Widgets (Termine, Raster, Kalender, …).
  *
- * @package Oikode\CtElementor
+ * @package Oikode\CtElementor\Widgets
  */
 
-namespace Oikode\CtElementor;
+namespace Oikode\CtElementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 
 defined( 'ABSPATH' ) || exit;
 
-class EventsWidget extends Widget_Base {
+class LegacyEventsWidget extends Widget_Base {
 
 	public function get_name(): string {
 		return 'okcts_events';
 	}
 
 	public function get_title(): string {
-		return __( 'ChurchTools: Termine', 'oikode-ct-elementor' );
+		return __( 'ChurchTools: Termine (alt)', 'oikode-ct-elementor' );
 	}
 
 	public function get_icon(): string {
 		return 'eicon-calendar';
+	}
+
+	/** Im Panel versteckt – nur noch Bestandsschutz für alte Seiten. */
+	public function show_in_panel() {
+		return false;
 	}
 
 	public function get_categories(): array {

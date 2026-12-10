@@ -1,0 +1,281 @@
+<?php
+/**
+ * BaseWidget: gemeinsame Basis aller okcts_*-Widgets.
+ * Rendern ausschließlich über do_shortcode() (Public-API, KONZEPT §2a).
+ *
+ * @package Oikode\CtElementor\Widgets
+ */
+
+namespace Oikode\CtElementor\Widgets;
+
+use Elementor\Controls_Manager;
+use Elementor\Widget_Base;
+
+defined( 'ABSPATH' ) || exit;
+
+abstract class BaseWidget extends Widget_Base {
+
+	public function get_categories(): array {
+		return [ 'oikode-churchtools' ];
+	}
+
+	public function get_keywords(): array {
+		return [ 'churchtools', 'oikode', 'termine' ];
+	}
+
+	/* ---------------------------------------------------------------
+	 * Optionsquellen: Public-API der Suite (KONZEPT §5), keine Internals.
+	 * ------------------------------------------------------------- */
+
+	protected static function calendar_options(): array {
+		$out = [];
+		if ( function_exists( 'okcts_get_calendars' ) ) {
+			foreach ( okcts_get_calendars() as $c ) {
+				$out[ $c['id'] ] = $c['name'];
+			}
+		}
+		return $out;
+	}
+
+	protected static function tag_options(): array {
+		$out = [];
+		if ( function_exists( 'okcts_get_event_tags' ) ) {
+			foreach ( okcts_get_event_tags() as $t ) {
+				$out[ $t ] = $t;
+			}
+		}
+		return $out;
+	}
+
+	protected static function event_options(): array {
+		$out = [];
+		if ( function_exists( 'okcts_get_upcoming_events' ) ) {
+			foreach ( okcts_get_upcoming_events() as $e ) {
+				$out[ (string) $e['id'] ] = $e['label'];
+			}
+		}
+		return $out;
+	}
+
+	protected static function group_options(): array {
+		$out = [];
+		if ( function_exists( 'okcts_get_groups' ) ) {
+			foreach ( okcts_get_groups() as $g ) {
+				$out[ $g['id'] ] = $g['name'];
+			}
+		}
+		return $out;
+	}
+
+	/* ---------------------------------------------------------------
+	 * Gemeinsame Control-Blöcke.
+	 * ------------------------------------------------------------- */
+
+	/** Termin-Auswahl (SELECT2, „0" = automatisch). */
+	protected function add_event_select( string $key, string $auto_label ): void {
+		$cm = Controls_Manager::class;
+		$this->add_control( $key, [
+			'label'       => __( 'Termin', 'oikode-ct-elementor' ),
+			'type'        => $cm::SELECT2,
+			'options'     => [ '0' => $auto_label ] + self::event_options(),
+			'default'     => '0',
+			'label_block' => true,
+		] );
+	}
+
+	/** Filter-Sektion: Kalender/Tags (+ optional Archiv, Info-Modus). */
+	protected function add_filter_controls( bool $archive = false, bool $event_info = false ): void {
+		$cm = Controls_Manager::class;
+		$this->start_controls_section( 'filter_section', [
+			'label' => __( 'Filter', 'oikode-ct-elementor' ),
+			'tab'   => $cm::TAB_CONTENT,
+		] );
+		$this->add_control( 'calendar', [
+			'label'       => __( 'Kalender', 'oikode-ct-elementor' ),
+			'type'        => $cm::SELECT2,
+			'multiple'    => true,
+			'options'     => self::calendar_options(),
+			'label_block' => true,
+			'description' => __( 'Leer = alle ausgewählten Kalender', 'oikode-ct-elementor' ),
+		] );
+		$this->add_control( 'tags', [
+			'label'       => __( 'Tags', 'oikode-ct-elementor' ),
+			'type'        => $cm::SELECT2,
+			'multiple'    => true,
+			'options'     => self::tag_options(),
+			'label_block' => true,
+			'description' => __( 'Leer = alle Tags', 'oikode-ct-elementor' ),
+		] );
+		if ( $archive ) {
+			$this->add_control( 'archive', [
+				'label'        => __( 'Archiv-Modus', 'oikode-ct-elementor' ),
+				'type'         => $cm::SWITCHER,
+				'return_value' => '1',
+				'description'  => __( 'Vergangene Termine anzeigen', 'oikode-ct-elementor' ),
+			] );
+		}
+		if ( $event_info ) {
+			$this->add_control( 'event_info', [
+				'label'   => __( 'Info-Modus', 'oikode-ct-elementor' ),
+				'type'    => $cm::SELECT,
+				'options' => [
+					'direct'  => 'Direct',
+					'icon'    => 'Icon',
+					'tooltip' => 'Tooltip',
+					'click'   => 'Click (Modal)',
+					'none'    => 'None',
+				],
+				'default' => 'direct',
+			] );
+		}
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Anzeige-Sektion: show_*-Schalter.
+	 *
+	 * @param array $flags key => label
+	 * @param array $on    Keys, die standardmäßig an sind
+	 */
+	protected function add_show_controls( array $flags, array $on ): void {
+		$cm = Controls_Manager::class;
+		$this->start_controls_section( 'display_section', [
+			'label' => __( 'Anzeige', 'oikode-ct-elementor' ),
+			'tab'   => $cm::TAB_CONTENT,
+		] );
+		foreach ( $flags as $key => $label ) {
+			$this->add_control( $key, [
+				'label'        => $label,
+				'type'         => $cm::SWITCHER,
+				'return_value' => '1',
+				'default'      => in_array( $key, $on, true ) ? '1' : '',
+			] );
+		}
+		$this->end_controls_section();
+	}
+
+	/** Design-Sektion (TAB_STYLE): Farbmodus, Farben, Radius, Gap, Klasse. */
+	protected function add_design_controls( bool $colors = true ): void {
+		$cm = Controls_Manager::class;
+		$this->start_controls_section( 'design_section', [
+			'label' => __( 'Design', 'oikode-ct-elementor' ),
+			'tab'   => $cm::TAB_STYLE,
+		] );
+		if ( $colors ) {
+			$this->add_control( 'color_mode', [
+				'label'   => __( 'Farbmodus', 'oikode-ct-elementor' ),
+				'type'    => $cm::SELECT,
+				'options' => [
+					'calendar' => __( 'Kalenderfarben', 'oikode-ct-elementor' ),
+					'theme'    => __( 'Theme', 'oikode-ct-elementor' ),
+					'custom'   => __( 'Eigen', 'oikode-ct-elementor' ),
+				],
+				'default' => 'theme',
+			] );
+			foreach ( [
+				'color_primary' => __( 'Akzentfarbe', 'oikode-ct-elementor' ),
+				'color_text'    => __( 'Textfarbe', 'oikode-ct-elementor' ),
+				'color_bg'      => __( 'Hintergrund', 'oikode-ct-elementor' ),
+			] as $key => $label ) {
+				$this->add_control( $key, [
+					'label'     => $label,
+					'type'      => $cm::COLOR,
+					'condition' => [ 'color_mode' => 'custom' ],
+				] );
+			}
+			$this->add_control( 'radius', [
+				'label' => __( 'Eckenradius (px)', 'oikode-ct-elementor' ),
+				'type'  => $cm::NUMBER,
+			] );
+			$this->add_control( 'gap', [
+				'label' => __( 'Abstand (px)', 'oikode-ct-elementor' ),
+				'type'  => $cm::NUMBER,
+			] );
+		}
+		$this->add_control( 'extra_class', [
+			'label' => __( 'CSS-Klasse', 'oikode-ct-elementor' ),
+			'type'  => $cm::TEXT,
+		] );
+		$this->end_controls_section();
+	}
+
+	/* ---------------------------------------------------------------
+	 * Render-Helpers.
+	 * ------------------------------------------------------------- */
+
+	/** Kalender/Tags (SELECT2-Arrays → kommagetrennt) + Archiv. */
+	protected function filter_atts( array $s ): array {
+		$atts = [];
+		$cal  = $s['calendar'] ?? '';
+		$tags = $s['tags'] ?? '';
+		if ( is_array( $cal ) ) {
+			$cal = implode( ',', $cal );
+		}
+		if ( is_array( $tags ) ) {
+			$tags = implode( ',', $tags );
+		}
+		if ( '' !== (string) $cal ) {
+			$atts['calendar'] = $cal;
+		}
+		if ( '' !== (string) $tags ) {
+			$atts['tags'] = $tags;
+		}
+		if ( '1' === (string) ( $s['archive'] ?? '' ) ) {
+			$atts['archive'] = '1';
+		}
+		return $atts;
+	}
+
+	/** show_*-Flags: nur gesetzte Werte als '1'/'0' mitschreiben. */
+	protected function show_atts( array $s, array $flags ): array {
+		$atts = [];
+		foreach ( $flags as $f ) {
+			if ( isset( $s[ $f ] ) && '' !== $s[ $f ] ) {
+				$atts[ $f ] = '1' === (string) $s[ $f ] ? '1' : '0';
+			}
+		}
+		return $atts;
+	}
+
+	/** Design-Attribute (Farbmodus, Farben, Radius, Gap, Klasse). */
+	protected function design_atts( array $s, bool $colors = true ): array {
+		$atts = [];
+		if ( $colors ) {
+			if ( '' !== (string) ( $s['color_mode'] ?? '' ) ) {
+				$atts['color_mode'] = $s['color_mode'];
+			}
+			if ( 'custom' === (string) ( $s['color_mode'] ?? '' ) ) {
+				foreach ( [ 'color_primary', 'color_text', 'color_bg' ] as $k ) {
+					if ( '' !== (string) ( $s[ $k ] ?? '' ) ) {
+						$atts[ $k ] = $s[ $k ];
+					}
+				}
+			}
+			foreach ( [ 'radius', 'gap' ] as $k ) {
+				$n = (int) ( $s[ $k ] ?? 0 );
+				if ( $n > 0 ) {
+					$atts[ $k ] = $n;
+				}
+			}
+		}
+		if ( '' !== (string) ( $s['extra_class'] ?? '' ) ) {
+			$atts['class'] = $s['extra_class'];
+		}
+		return $atts;
+	}
+
+	/** Shortcode zusammensetzen und über die Public-API rendern. */
+	protected function echo_sc( string $sc, array $atts ): void {
+		$shortcode = '[' . $sc;
+		foreach ( $atts as $k => $val ) {
+			if ( '' === (string) $val ) {
+				continue;
+			}
+			$shortcode .= ' ' . $k . '="' . esc_attr( (string) $val ) . '"';
+		}
+		$shortcode .= ']';
+
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shortcode-HTML
+		echo do_shortcode( $shortcode );
+	}
+}

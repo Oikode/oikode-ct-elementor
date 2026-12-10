@@ -1,0 +1,79 @@
+<?php
+/**
+ * Widget „ChurchTools: Termine" (Listenansicht) → [okcts_events].
+ *
+ * @package Oikode\CtElementor\Widgets
+ */
+
+namespace Oikode\CtElementor\Widgets;
+
+use Elementor\Controls_Manager;
+
+defined( 'ABSPATH' ) || exit;
+
+class EventsWidget extends BaseWidget {
+
+	public function get_name(): string {
+		return 'okcts_events_list';
+	}
+
+	public function get_title(): string {
+		return __( 'ChurchTools: Termine', 'oikode-ct-elementor' );
+	}
+
+	public function get_icon(): string {
+		return 'eicon-post-list';
+	}
+
+	protected function register_controls(): void {
+		$cm = Controls_Manager::class;
+
+		$this->start_controls_section( 'content_section', [
+			'label' => __( 'Inhalt', 'oikode-ct-elementor' ),
+			'tab'   => $cm::TAB_CONTENT,
+		] );
+		$this->add_control( 'style', [
+			'label'   => __( 'Stil', 'oikode-ct-elementor' ),
+			'type'    => $cm::SELECT,
+			'options' => [ 'modern' => 'Modern', 'compact' => 'Compact', 'minimal' => 'Minimal' ],
+			'default' => 'modern',
+		] );
+		$this->add_control( 'limit', [
+			'label'   => __( 'Anzahl', 'oikode-ct-elementor' ),
+			'type'    => $cm::NUMBER,
+			'default' => 5,
+		] );
+		$this->add_control( 'month_separator', [
+			'label'        => __( 'Monats-Trenner', 'oikode-ct-elementor' ),
+			'type'         => $cm::SWITCHER,
+			'return_value' => '1',
+			'default'      => '1',
+		] );
+		$this->end_controls_section();
+
+		$this->add_filter_controls( true, true );
+		$this->add_show_controls( [
+			'show_location' => __( 'Ort', 'oikode-ct-elementor' ),
+			'show_time'     => __( 'Uhrzeit', 'oikode-ct-elementor' ),
+			'show_calendar' => __( 'Kalendername', 'oikode-ct-elementor' ),
+			'show_services' => __( 'Dienste', 'oikode-ct-elementor' ),
+			'show_image'    => __( 'Bild', 'oikode-ct-elementor' ),
+			'show_info'     => __( 'Beschreibung', 'oikode-ct-elementor' ),
+		], [ 'show_location', 'show_time', 'show_calendar', 'show_info' ] );
+		$this->add_design_controls();
+	}
+
+	protected function render(): void {
+		$s = $this->get_settings_for_display();
+		$this->echo_sc( 'okcts_events', array_merge( [
+			'style'           => (string) ( $s['style'] ?? 'modern' ),
+			'limit'           => (int) ( $s['limit'] ?? 5 ),
+			'month_separator' => (string) ( $s['month_separator'] ?? '' ),
+			'event_info'      => (string) ( $s['event_info'] ?? '' ),
+		],
+			$this->filter_atts( $s ),
+			$this->show_atts( $s, [ 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info' ] ),
+			$this->design_atts( $s )
+		) );
+	}
+}

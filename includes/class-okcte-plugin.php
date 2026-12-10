@@ -39,13 +39,27 @@ final class Plugin {
 	}
 
 	/**
-	 * Widget registrieren — nur wenn die Suite aktiv ist.
+	 * Widgets registrieren — nur wenn die Suite aktiv ist.
+	 * Ein Widget pro Ansicht (Parität mit den Gutenberg-Blöcken);
+	 * LegacyEventsWidget bleibt für alte Seiten (versteckt) bestehen.
 	 */
 	public function register_widgets( $widgets_manager ): void {
 		if ( ! self::suite_active() ) {
 			return;
 		}
-		$widgets_manager->register( new EventsWidget() );
+		foreach ( [
+			Widgets\EventsWidget::class,
+			Widgets\GridWidget::class,
+			Widgets\CalendarWidget::class,
+			Widgets\EventWidget::class,
+			Widgets\CarouselWidget::class,
+			Widgets\CountdownWidget::class,
+			Widgets\AgendaWidget::class,
+			Widgets\GroupsWidget::class,
+			Widgets\LegacyEventsWidget::class,
+		] as $cls ) {
+			$widgets_manager->register( new $cls() );
+		}
 	}
 
 	/**
