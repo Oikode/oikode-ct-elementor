@@ -3,7 +3,7 @@ Contributors: oikode
 Tags: churchtools, elementor, events, calendar
 Requires at least: 6.4
 Requires PHP: 8.2
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv3 or later
 
 Elementor-Widgets für die Oikode ChurchTools Integration Suite – Termine, Kalender, Ablauf und Gruppen direkt in Elementor.
@@ -17,6 +17,9 @@ Die Ausgabe entspricht den Blöcken und Shortcodes der Suite (gleiche Daten, gle
 Benötigt: Elementor + Oikode ChurchTools Integration Suite (aktiv).
 
 == Changelog ==
+
+= 0.3.3 =
+* Widget-Kategorie „Oikode ChurchTools" erscheint jetzt weit oben im Widget-Panel (nach den Basis-Kategorien statt am Ende)
 
 = 0.3.2 =
 * Texte: „okcts_*-Shortcodes" aus Plugin-Beschreibung und readme entfernt (verständlichere Formulierung)

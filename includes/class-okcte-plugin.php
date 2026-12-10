@@ -36,6 +36,30 @@ final class Plugin {
 			'title' => __( 'Oikode ChurchTools', 'oikode-ct-elementor' ),
 			'icon'  => 'fa fa-plug',
 		] );
+		$this->move_category_up( $elements_manager );
+	}
+
+	/**
+	 * Kategorie im Widget-Panel möglichst weit oben einordnen (nach „Basic").
+	 * Elements_Manager::$categories ist privat und add_category() hängt nur
+	 * an – daher kleiner Reflection-Eingriff mit stillem Fallback.
+	 */
+	private function move_category_up( $elements_manager ): void {
+		try {
+			$prop = new \ReflectionProperty( $elements_manager, 'categories' );
+			$prop->setAccessible( true );
+			$cats = $prop->getValue( $elements_manager );
+			if ( ! is_array( $cats ) || ! isset( $cats['oikode-churchtools'] ) ) {
+				return;
+			}
+			$ours = [ 'oikode-churchtools' => $cats['oikode-churchtools'] ];
+			unset( $cats['oikode-churchtools'] );
+			// Hinter Atomic/Layout/Basic einordnen (Position 3).
+			$cats = array_slice( $cats, 0, 3, true ) + $ours + array_slice( $cats, 3, null, true );
+			$prop->setValue( $elements_manager, $cats );
+		} catch ( \Throwable $e ) {
+			// Reihenfolge bleibt wie sie ist – unkritisch.
+		}
 	}
 
 	/**
