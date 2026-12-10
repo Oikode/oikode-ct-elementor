@@ -54,8 +54,10 @@ final class Plugin {
 			}
 			$ours = [ 'oikode-churchtools' => $cats['oikode-churchtools'] ];
 			unset( $cats['oikode-churchtools'] );
-			// Hinter Atomic/Layout/Basic einordnen (Position 3).
-			$cats = array_slice( $cats, 0, 3, true ) + $ours + array_slice( $cats, 3, null, true );
+			// Direkt hinter Favoriten: init_categories() promoted custom-widgets
+			// und pro-elements erst nach diesem Hook über die Atomic-Kategorien,
+			// also rutschen wir mit Index 1 noch über sie.
+			$cats = array_slice( $cats, 0, 1, true ) + $ours + array_slice( $cats, 1, null, true );
 			$prop->setValue( $elements_manager, $cats );
 		} catch ( \Throwable $e ) {
 			// Reihenfolge bleibt wie sie ist – unkritisch.
