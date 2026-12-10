@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create ZIP
+        run: |
+          mkdir -p release/oikode-ct-elementor
+          cp -r includes *.php *.txt *.md LICENSE release/oikode-ct-elementor/ 2>/dev/null || true
+          cd release
+          zip -r oikode-ct-elementor.zip oikode-ct-elementor
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: release/oikode-ct-elementor.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
