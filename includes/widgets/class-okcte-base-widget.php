@@ -139,19 +139,23 @@ abstract class BaseWidget extends Widget_Base {
 	 * @param array $flags key => label
 	 * @param array $on    Keys, die standardmäßig an sind
 	 */
-	protected function add_show_controls( array $flags, array $on ): void {
+	protected function add_show_controls( array $flags, array $on, array $conds = [] ): void {
 		$cm = Controls_Manager::class;
 		$this->start_controls_section( 'display_section', [
 			'label' => __( 'Anzeige', 'oikode-ct-elementor' ),
 			'tab'   => $cm::TAB_CONTENT,
 		] );
 		foreach ( $flags as $key => $label ) {
-			$this->add_control( $key, [
+			$ctl = [
 				'label'        => $label,
 				'type'         => $cm::SWITCHER,
 				'return_value' => '1',
 				'default'      => in_array( $key, $on, true ) ? '1' : '',
-			] );
+			];
+			if ( isset( $conds[ $key ] ) ) {
+				$ctl['condition'] = $conds[ $key ];
+			}
+			$this->add_control( $key, $ctl );
 		}
 		$this->end_controls_section();
 	}

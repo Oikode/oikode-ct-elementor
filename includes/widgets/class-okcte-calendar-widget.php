@@ -67,6 +67,7 @@ class CalendarWidget extends BaseWidget {
 			'return_value' => '1',
 			'default'      => '1',
 			'description'  => __( 'Im Detail-Modal, wenn Koordinaten vorhanden', 'oikode-ct-elementor' ),
+			'condition'    => [ 'event_info' => [ 'click', 'icon' ] ],
 		] );
 		$this->end_controls_section();
 

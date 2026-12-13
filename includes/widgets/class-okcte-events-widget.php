@@ -59,7 +59,8 @@ class EventsWidget extends BaseWidget {
 			'show_services' => __( 'Dienste', 'oikode-ct-elementor' ),
 			'show_image'    => __( 'Bild', 'oikode-ct-elementor' ),
 			'show_info'     => __( 'Beschreibung', 'oikode-ct-elementor' ),
-		], [ 'show_map', 'show_location', 'show_time', 'show_calendar', 'show_info' ] );
+		], [ 'show_map', 'show_location', 'show_time', 'show_calendar', 'show_info' ],
+			[ 'show_map' => [ 'event_info' => [ 'click', 'icon' ] ] ] );
 		$this->add_design_controls();
 	}
 
