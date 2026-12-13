@@ -70,7 +70,7 @@ class CarouselWidget extends BaseWidget {
 			'show_calendar' => __( 'Kalendername', 'oikode-ct-elementor' ),
 			'show_image'    => __( 'Bild', 'oikode-ct-elementor' ),
 			'show_info'     => __( 'Beschreibung', 'oikode-ct-elementor' ),
-		], [ 'show_location', 'show_time', 'show_image' ] );
+		], [ 'show_map', 'show_location', 'show_time', 'show_image' ] );
 		$this->add_design_controls();
 	}
 
@@ -84,7 +84,7 @@ class CarouselWidget extends BaseWidget {
 			'limit'             => (int) ( $s['limit'] ?? 8 ),
 		],
 			$this->filter_atts( $s ),
-			$this->show_atts( $s, [ 'show_location', 'show_time', 'show_calendar', 'show_image', 'show_info' ] ),
+			$this->show_atts( $s, [ 'show_map', 'show_location', 'show_time', 'show_calendar', 'show_image', 'show_info' ] ),
 			$this->design_atts( $s )
 		) );
 	}
