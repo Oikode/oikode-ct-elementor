@@ -9,6 +9,7 @@
  * Author:            Oikode
  * License:           GPL-3.0-or-later
  * Text Domain:       oikode-ct-elementor
+ * Domain Path:       /languages
  * Update URI:        https://github.com/Oikode/oikode-ct-elementor
  *
  * Code wurde mit Hilfe von Künstlicher Intelligenz (KI) erstellt.

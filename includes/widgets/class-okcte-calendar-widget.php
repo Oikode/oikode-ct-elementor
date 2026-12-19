@@ -18,7 +18,7 @@ class CalendarWidget extends BaseWidget {
 	}
 
 	public function get_title(): string {
-		return __( 'ChurchTools: Kalender', 'oikode-ct-elementor' );
+		return __( 'ChurchTools: Calendar', 'oikode-ct-elementor' );
 	}
 
 	public function get_icon(): string {
@@ -29,44 +29,44 @@ class CalendarWidget extends BaseWidget {
 		$cm = Controls_Manager::class;
 
 		$this->start_controls_section( 'content_section', [
-			'label' => __( 'Inhalt', 'oikode-ct-elementor' ),
+			'label' => __( 'Content', 'oikode-ct-elementor' ),
 			'tab'   => $cm::TAB_CONTENT,
 		] );
 		$this->add_control( 'cal_view', [
-			'label'   => __( 'Ansicht', 'oikode-ct-elementor' ),
+			'label'   => __( 'View', 'oikode-ct-elementor' ),
 			'type'    => $cm::SELECT,
 			'options' => [
-				'month' => __( 'Monat', 'oikode-ct-elementor' ),
-				'week'  => __( 'Woche', 'oikode-ct-elementor' ),
-				'day'   => __( 'Tag', 'oikode-ct-elementor' ),
+				'month' => __( 'Month', 'oikode-ct-elementor' ),
+				'week'  => __( 'Week', 'oikode-ct-elementor' ),
+				'day'   => __( 'Day', 'oikode-ct-elementor' ),
 			],
 			'default' => 'month',
 		] );
 		$this->add_control( 'time_range', [
-			'label'        => __( 'Zeitspanne anzeigen', 'oikode-ct-elementor' ),
+			'label'        => __( 'Show time range', 'oikode-ct-elementor' ),
 			'type'         => $cm::SWITCHER,
 			'return_value' => '1',
-			'description'  => __( 'Endzeit in Badge/Tooltip („von – bis")', 'oikode-ct-elementor' ),
+			'description'  => __( 'End time in badge/tooltip (“from – to”)', 'oikode-ct-elementor' ),
 		] );
 		$this->add_control( 'show_calendar', [
-			'label'        => __( 'Kalendername', 'oikode-ct-elementor' ),
+			'label'        => __( 'Calendar name', 'oikode-ct-elementor' ),
 			'type'         => $cm::SWITCHER,
 			'return_value' => '1',
 			'default'      => '1',
-			'description'  => __( 'In Tagesansicht/Tooltip', 'oikode-ct-elementor' ),
+			'description'  => __( 'In day view/tooltip', 'oikode-ct-elementor' ),
 		] );
 		$this->add_control( 'show_services', [
-			'label'        => __( 'Dienste im Detail-Modal', 'oikode-ct-elementor' ),
+			'label'        => __( 'Services in detail modal', 'oikode-ct-elementor' ),
 			'type'         => $cm::SWITCHER,
 			'return_value' => '1',
 			'default'      => '1',
 		] );
 		$this->add_control( 'show_map', [
-			'label'        => __( 'Karte (OpenStreetMap)', 'oikode-ct-elementor' ),
+			'label'        => __( 'Map (OpenStreetMap)', 'oikode-ct-elementor' ),
 			'type'         => $cm::SWITCHER,
 			'return_value' => '1',
 			'default'      => '1',
-			'description'  => __( 'Im Detail-Modal, wenn Koordinaten vorhanden', 'oikode-ct-elementor' ),
+			'description'  => __( 'In detail modal, when coordinates exist', 'oikode-ct-elementor' ),
 			'condition'    => [ 'event_info' => [ 'click', 'icon' ] ],
 		] );
 		$this->end_controls_section();

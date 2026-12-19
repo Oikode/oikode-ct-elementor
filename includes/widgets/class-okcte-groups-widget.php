@@ -18,7 +18,7 @@ class GroupsWidget extends BaseWidget {
 	}
 
 	public function get_title(): string {
-		return __( 'ChurchTools: Gruppen', 'oikode-ct-elementor' );
+		return __( 'ChurchTools: Groups', 'oikode-ct-elementor' );
 	}
 
 	public function get_icon(): string {
@@ -29,28 +29,28 @@ class GroupsWidget extends BaseWidget {
 		$cm = Controls_Manager::class;
 
 		$this->start_controls_section( 'content_section', [
-			'label' => __( 'Inhalt', 'oikode-ct-elementor' ),
+			'label' => __( 'Content', 'oikode-ct-elementor' ),
 			'tab'   => $cm::TAB_CONTENT,
 		] );
 		$this->add_control( 'ids', [
-			'label'       => __( 'Gruppen', 'oikode-ct-elementor' ),
+			'label'       => __( 'Groups', 'oikode-ct-elementor' ),
 			'type'        => $cm::SELECT2,
 			'multiple'    => true,
 			'options'     => self::group_options(),
 			'label_block' => true,
-			'description' => __( 'Leer = alle freigegebenen Gruppen', 'oikode-ct-elementor' ),
+			'description' => __( 'Empty = all approved groups', 'oikode-ct-elementor' ),
 		] );
 		$this->add_control( 'layout', [
 			'label'   => __( 'Layout', 'oikode-ct-elementor' ),
 			'type'    => $cm::SELECT,
 			'options' => [
-				'grid' => __( 'Raster', 'oikode-ct-elementor' ),
-				'list' => __( 'Liste', 'oikode-ct-elementor' ),
+				'grid' => __( 'Grid', 'oikode-ct-elementor' ),
+				'list' => __( 'List', 'oikode-ct-elementor' ),
 			],
 			'default' => 'grid',
 		] );
 		$this->add_control( 'columns', [
-			'label'     => __( 'Spalten', 'oikode-ct-elementor' ),
+			'label'     => __( 'Columns', 'oikode-ct-elementor' ),
 			'type'      => $cm::SELECT,
 			'options'   => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
 			'default'   => '3',
@@ -59,22 +59,22 @@ class GroupsWidget extends BaseWidget {
 		$this->end_controls_section();
 
 		$this->add_show_controls( [
-			'show_image'   => __( 'Bild', 'oikode-ct-elementor' ),
-			'show_note'    => __( 'Beschreibung', 'oikode-ct-elementor' ),
-			'show_meeting' => __( 'Treffzeit/Wochentag', 'oikode-ct-elementor' ),
-			'show_leaders' => __( 'Leiter/Kontaktpersonen', 'oikode-ct-elementor' ),
+			'show_image'   => __( 'Image', 'oikode-ct-elementor' ),
+			'show_note'    => __( 'Description', 'oikode-ct-elementor' ),
+			'show_meeting' => __( 'Meeting time/weekday', 'oikode-ct-elementor' ),
+			'show_leaders' => __( 'Leaders/contact persons', 'oikode-ct-elementor' ),
 		], [ 'show_image', 'show_note', 'show_meeting' ] );
 
 		$this->start_controls_section( 'more_section', [
-			'label' => __( 'Weiteres', 'oikode-ct-elementor' ),
+			'label' => __( 'More', 'oikode-ct-elementor' ),
 			'tab'   => $cm::TAB_CONTENT,
 		] );
 		$this->add_control( 'note_chars', [
-			'label'       => __( 'Beschreibung kürzen (Zeichen)', 'oikode-ct-elementor' ),
+			'label'       => __( 'Trim description (chars)', 'oikode-ct-elementor' ),
 			'type'        => $cm::NUMBER,
 			'default'     => 160,
 			'min'         => 0,
-			'description' => __( '0 = vollständig', 'oikode-ct-elementor' ),
+			'description' => __( '0 = full', 'oikode-ct-elementor' ),
 		] );
 		$this->end_controls_section();
 		$this->add_design_controls( false );

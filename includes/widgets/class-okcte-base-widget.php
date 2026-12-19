@@ -75,7 +75,7 @@ abstract class BaseWidget extends Widget_Base {
 	protected function add_event_select( string $key, string $auto_label ): void {
 		$cm = Controls_Manager::class;
 		$this->add_control( $key, [
-			'label'       => __( 'Termin', 'oikode-ct-elementor' ),
+			'label'       => __( 'Event', 'oikode-ct-elementor' ),
 			'type'        => $cm::SELECT2,
 			'options'     => [ '0' => $auto_label ] + self::event_options(),
 			'default'     => '0',
@@ -91,12 +91,12 @@ abstract class BaseWidget extends Widget_Base {
 			'tab'   => $cm::TAB_CONTENT,
 		] );
 		$this->add_control( 'calendar', [
-			'label'       => __( 'Kalender', 'oikode-ct-elementor' ),
+			'label'       => __( 'Calendar', 'oikode-ct-elementor' ),
 			'type'        => $cm::SELECT2,
 			'multiple'    => true,
 			'options'     => self::calendar_options(),
 			'label_block' => true,
-			'description' => __( 'Leer = alle ausgewählten Kalender', 'oikode-ct-elementor' ),
+			'description' => __( 'Empty = all selected calendars', 'oikode-ct-elementor' ),
 		] );
 		if ( $with_tags ) {
 			$this->add_control( 'tags', [
@@ -105,20 +105,20 @@ abstract class BaseWidget extends Widget_Base {
 				'multiple'    => true,
 				'options'     => self::tag_options(),
 				'label_block' => true,
-				'description' => __( 'Leer = alle Tags', 'oikode-ct-elementor' ),
+				'description' => __( 'Empty = all tags', 'oikode-ct-elementor' ),
 			] );
 		}
 		if ( $archive ) {
 			$this->add_control( 'archive', [
-				'label'        => __( 'Archiv-Modus', 'oikode-ct-elementor' ),
+				'label'        => __( 'Archive mode', 'oikode-ct-elementor' ),
 				'type'         => $cm::SWITCHER,
 				'return_value' => '1',
-				'description'  => __( 'Vergangene Termine anzeigen', 'oikode-ct-elementor' ),
+				'description'  => __( 'Show past events', 'oikode-ct-elementor' ),
 			] );
 		}
 		if ( $event_info ) {
 			$this->add_control( 'event_info', [
-				'label'   => __( 'Info-Modus', 'oikode-ct-elementor' ),
+				'label'   => __( 'Info mode', 'oikode-ct-elementor' ),
 				'type'    => $cm::SELECT,
 				'options' => [
 					'direct'  => 'Direct',
@@ -142,7 +142,7 @@ abstract class BaseWidget extends Widget_Base {
 	protected function add_show_controls( array $flags, array $on, array $conds = [] ): void {
 		$cm = Controls_Manager::class;
 		$this->start_controls_section( 'display_section', [
-			'label' => __( 'Anzeige', 'oikode-ct-elementor' ),
+			'label' => __( 'Display', 'oikode-ct-elementor' ),
 			'tab'   => $cm::TAB_CONTENT,
 		] );
 		foreach ( $flags as $key => $label ) {
@@ -169,19 +169,19 @@ abstract class BaseWidget extends Widget_Base {
 		] );
 		if ( $colors ) {
 			$this->add_control( 'color_mode', [
-				'label'   => __( 'Farbmodus', 'oikode-ct-elementor' ),
+				'label'   => __( 'Color mode', 'oikode-ct-elementor' ),
 				'type'    => $cm::SELECT,
 				'options' => [
-					'calendar' => __( 'Kalenderfarben', 'oikode-ct-elementor' ),
+					'calendar' => __( 'Calendar colors', 'oikode-ct-elementor' ),
 					'theme'    => __( 'Theme', 'oikode-ct-elementor' ),
-					'custom'   => __( 'Eigen', 'oikode-ct-elementor' ),
+					'custom'   => __( 'Custom', 'oikode-ct-elementor' ),
 				],
 				'default' => 'theme',
 			] );
 			foreach ( [
-				'color_primary' => __( 'Akzentfarbe', 'oikode-ct-elementor' ),
-				'color_text'    => __( 'Textfarbe', 'oikode-ct-elementor' ),
-				'color_bg'      => __( 'Hintergrund', 'oikode-ct-elementor' ),
+				'color_primary' => __( 'Accent color', 'oikode-ct-elementor' ),
+				'color_text'    => __( 'Text color', 'oikode-ct-elementor' ),
+				'color_bg'      => __( 'Background', 'oikode-ct-elementor' ),
 			] as $key => $label ) {
 				$this->add_control( $key, [
 					'label'     => $label,
@@ -190,16 +190,16 @@ abstract class BaseWidget extends Widget_Base {
 				] );
 			}
 			$this->add_control( 'radius', [
-				'label' => __( 'Eckenradius (px)', 'oikode-ct-elementor' ),
+				'label' => __( 'Corner radius (px)', 'oikode-ct-elementor' ),
 				'type'  => $cm::NUMBER,
 			] );
 			$this->add_control( 'gap', [
-				'label' => __( 'Abstand (px)', 'oikode-ct-elementor' ),
+				'label' => __( 'Gap (px)', 'oikode-ct-elementor' ),
 				'type'  => $cm::NUMBER,
 			] );
 		}
 		$this->add_control( 'extra_class', [
-			'label' => __( 'CSS-Klasse', 'oikode-ct-elementor' ),
+			'label' => __( 'CSS class', 'oikode-ct-elementor' ),
 			'type'  => $cm::TEXT,
 		] );
 		$this->end_controls_section();

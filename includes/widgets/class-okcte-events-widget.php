@@ -18,7 +18,7 @@ class EventsWidget extends BaseWidget {
 	}
 
 	public function get_title(): string {
-		return __( 'ChurchTools: Termine', 'oikode-ct-elementor' );
+		return __( 'ChurchTools: Events', 'oikode-ct-elementor' );
 	}
 
 	public function get_icon(): string {
@@ -29,22 +29,22 @@ class EventsWidget extends BaseWidget {
 		$cm = Controls_Manager::class;
 
 		$this->start_controls_section( 'content_section', [
-			'label' => __( 'Inhalt', 'oikode-ct-elementor' ),
+			'label' => __( 'Content', 'oikode-ct-elementor' ),
 			'tab'   => $cm::TAB_CONTENT,
 		] );
 		$this->add_control( 'style', [
-			'label'   => __( 'Stil', 'oikode-ct-elementor' ),
+			'label'   => __( 'Style', 'oikode-ct-elementor' ),
 			'type'    => $cm::SELECT,
 			'options' => [ 'modern' => 'Modern', 'compact' => 'Compact', 'minimal' => 'Minimal' ],
 			'default' => 'modern',
 		] );
 		$this->add_control( 'limit', [
-			'label'   => __( 'Anzahl', 'oikode-ct-elementor' ),
+			'label'   => __( 'Count', 'oikode-ct-elementor' ),
 			'type'    => $cm::NUMBER,
 			'default' => 5,
 		] );
 		$this->add_control( 'month_separator', [
-			'label'        => __( 'Monats-Trenner', 'oikode-ct-elementor' ),
+			'label'        => __( 'Month separator', 'oikode-ct-elementor' ),
 			'type'         => $cm::SWITCHER,
 			'return_value' => '1',
 			'default'      => '1',
@@ -53,12 +53,12 @@ class EventsWidget extends BaseWidget {
 
 		$this->add_filter_controls( true, true );
 		$this->add_show_controls( [
-			'show_location' => __( 'Ort', 'oikode-ct-elementor' ),
-			'show_time'     => __( 'Uhrzeit', 'oikode-ct-elementor' ),
-			'show_calendar' => __( 'Kalendername', 'oikode-ct-elementor' ),
-			'show_services' => __( 'Dienste', 'oikode-ct-elementor' ),
-			'show_image'    => __( 'Bild', 'oikode-ct-elementor' ),
-			'show_info'     => __( 'Beschreibung', 'oikode-ct-elementor' ),
+			'show_location' => __( 'Location', 'oikode-ct-elementor' ),
+			'show_time'     => __( 'Time', 'oikode-ct-elementor' ),
+			'show_calendar' => __( 'Calendar name', 'oikode-ct-elementor' ),
+			'show_services' => __( 'Services', 'oikode-ct-elementor' ),
+			'show_image'    => __( 'Image', 'oikode-ct-elementor' ),
+			'show_info'     => __( 'Description', 'oikode-ct-elementor' ),
 		], [ 'show_map', 'show_location', 'show_time', 'show_calendar', 'show_info' ],
 			[ 'show_map' => [ 'event_info' => [ 'click', 'icon' ] ] ] );
 		$this->add_design_controls();

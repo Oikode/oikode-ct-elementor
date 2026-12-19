@@ -23,9 +23,14 @@ final class Plugin {
 	}
 
 	public function run(): void {
+		add_action( 'plugins_loaded', [ $this, 'load_textdomain' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'register_category' ] );
 		add_action( 'elementor/widgets/register', [ $this, 'register_widgets' ] );
 		add_action( 'admin_notices', [ $this, 'maybe_dependency_notice' ] );
+	}
+
+	public function load_textdomain(): void {
+		load_plugin_textdomain( 'oikode-ct-elementor', false, dirname( plugin_basename( OKCTE_FILE ) ) . '/languages' );
 	}
 
 	/**
@@ -103,7 +108,7 @@ final class Plugin {
 		printf(
 			'<div class="notice notice-warning"><p><strong>%s</strong> %s</p></div>',
 			esc_html__( 'Oikode ChurchTools Suite – Elementor:', 'oikode-ct-elementor' ),
-			esc_html__( 'Das Widget benötigt das Plugin „Oikode ChurchTools Integration Suite" (oikode-ct-suite).', 'oikode-ct-elementor' )
+			esc_html__( 'This widget requires the “Oikode ChurchTools Integration Suite” plugin (oikode-ct-suite).', 'oikode-ct-elementor' )
 		);
 	}
 }

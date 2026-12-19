@@ -21,7 +21,7 @@ class LegacyEventsWidget extends Widget_Base {
 	}
 
 	public function get_title(): string {
-		return __( 'ChurchTools: Termine (alt)', 'oikode-ct-elementor' );
+		return __( 'ChurchTools: Events (legacy)', 'oikode-ct-elementor' );
 	}
 
 	public function get_icon(): string {
@@ -46,19 +46,19 @@ class LegacyEventsWidget extends Widget_Base {
 
 		// === Inhalt ===
 		$this->start_controls_section( 'content_section', [
-			'label' => __( 'Inhalt', 'oikode-ct-elementor' ),
+			'label' => __( 'Content', 'oikode-ct-elementor' ),
 			'tab'   => $cm::TAB_CONTENT,
 		] );
 
 		$this->add_control( 'view_type', [
-			'label'   => __( 'Ansicht', 'oikode-ct-elementor' ),
+			'label'   => __( 'View', 'oikode-ct-elementor' ),
 			'type'    => $cm::SELECT,
 			'options' => [
-				'list'      => __( 'Liste', 'oikode-ct-elementor' ),
-				'grid'      => __( 'Raster', 'oikode-ct-elementor' ),
-				'calendar'  => __( 'Kalender', 'oikode-ct-elementor' ),
-				'event'     => __( 'Einzeltermin', 'oikode-ct-elementor' ),
-				'carousel'  => __( 'Karussell', 'oikode-ct-elementor' ),
+				'list'      => __( 'List', 'oikode-ct-elementor' ),
+				'grid'      => __( 'Grid', 'oikode-ct-elementor' ),
+				'calendar'  => __( 'Calendar', 'oikode-ct-elementor' ),
+				'event'     => __( 'Single event', 'oikode-ct-elementor' ),
+				'carousel'  => __( 'Carousel', 'oikode-ct-elementor' ),
 				'countdown' => __( 'Countdown', 'oikode-ct-elementor' ),
 			],
 			'default' => 'list',
@@ -66,32 +66,32 @@ class LegacyEventsWidget extends Widget_Base {
 
 		$styles = [ 'modern' => 'Modern', 'compact' => 'Compact', 'minimal' => 'Minimal' ];
 		$this->add_control( 'style', [
-			'label'     => __( 'Stil', 'oikode-ct-elementor' ),
+			'label'     => __( 'Style', 'oikode-ct-elementor' ),
 			'type'      => $cm::SELECT,
 			'options'   => $styles,
 			'default'   => 'modern',
 			'condition' => [ 'view_type' => 'list' ],
 		] );
 		$this->add_control( 'grid_style', [
-			'label'     => __( 'Raster-Stil', 'oikode-ct-elementor' ),
+			'label'     => __( 'Grid style', 'oikode-ct-elementor' ),
 			'type'      => $cm::SELECT,
 			'options'   => $styles,
 			'default'   => 'modern',
 			'condition' => [ 'view_type' => 'grid' ],
 		] );
 		$this->add_control( 'cal_view', [
-			'label'     => __( 'Kalender-Ansicht', 'oikode-ct-elementor' ),
+			'label'     => __( 'Calendar view', 'oikode-ct-elementor' ),
 			'type'      => $cm::SELECT,
 			'options'   => [
-				'month' => __( 'Monat', 'oikode-ct-elementor' ),
-				'week'  => __( 'Woche', 'oikode-ct-elementor' ),
-				'day'   => __( 'Tag', 'oikode-ct-elementor' ),
+				'month' => __( 'Month', 'oikode-ct-elementor' ),
+				'week'  => __( 'Week', 'oikode-ct-elementor' ),
+				'day'   => __( 'Day', 'oikode-ct-elementor' ),
 			],
 			'default'   => 'month',
 			'condition' => [ 'view_type' => 'calendar' ],
 		] );
 		$this->add_control( 'carousel_variant', [
-			'label'     => __( 'Karussell-Variante', 'oikode-ct-elementor' ),
+			'label'     => __( 'Carousel variant', 'oikode-ct-elementor' ),
 			'type'      => $cm::SELECT,
 			'options'   => [
 				'cards'   => 'Cards',
@@ -103,7 +103,7 @@ class LegacyEventsWidget extends Widget_Base {
 			'condition' => [ 'view_type' => 'carousel' ],
 		] );
 		$this->add_control( 'cd_style', [
-			'label'     => __( 'Countdown-Stil', 'oikode-ct-elementor' ),
+			'label'     => __( 'Countdown style', 'oikode-ct-elementor' ),
 			'type'      => $cm::SELECT,
 			'options'   => [
 				'hero'    => 'Hero',
@@ -117,7 +117,7 @@ class LegacyEventsWidget extends Widget_Base {
 			'condition' => [ 'view_type' => 'countdown' ],
 		] );
 		$this->add_control( 'event_style', [
-			'label'     => __( 'Termin-Stil', 'oikode-ct-elementor' ),
+			'label'     => __( 'Event style', 'oikode-ct-elementor' ),
 			'type'      => $cm::SELECT,
 			'options'   => [
 				'card'    => 'Card',
@@ -129,23 +129,23 @@ class LegacyEventsWidget extends Widget_Base {
 		] );
 
 		$this->add_control( 'event_id', [
-			'label'       => __( 'Termin', 'oikode-ct-elementor' ),
+			'label'       => __( 'Event', 'oikode-ct-elementor' ),
 			'type'        => $cm::SELECT2,
-			'options'     => [ '0' => __( 'Automatisch (nächster Termin)', 'oikode-ct-elementor' ) ] + self::event_options(),
+			'options'     => [ '0' => __( 'Automatic (next event)', 'oikode-ct-elementor' ) ] + self::event_options(),
 			'default'     => '0',
 			'label_block' => true,
 			'condition'   => [ 'view_type' => [ 'event', 'countdown' ] ],
 		] );
 
 		$this->add_control( 'limit', [
-			'label'     => __( 'Anzahl', 'oikode-ct-elementor' ),
+			'label'     => __( 'Count', 'oikode-ct-elementor' ),
 			'type'      => $cm::NUMBER,
 			'default'   => 5,
 			'condition' => [ 'view_type!' => [ 'event', 'countdown' ] ],
 		] );
 
 		$this->add_control( 'columns', [
-			'label'     => __( 'Spalten / Slides', 'oikode-ct-elementor' ),
+			'label'     => __( 'Columns / slides', 'oikode-ct-elementor' ),
 			'type'      => $cm::SELECT,
 			'options'   => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
 			'default'   => '3',
@@ -153,7 +153,7 @@ class LegacyEventsWidget extends Widget_Base {
 		] );
 
 		$this->add_control( 'carousel_autoplay', [
-			'label'       => __( 'Autoplay (Sek.)', 'oikode-ct-elementor' ),
+			'label'       => __( 'Autoplay (sec.)', 'oikode-ct-elementor' ),
 			'type'        => $cm::NUMBER,
 			'default'     => 0,
 			'min'         => 0,
@@ -170,12 +170,12 @@ class LegacyEventsWidget extends Widget_Base {
 		] );
 
 		$this->add_control( 'calendar', [
-			'label'       => __( 'Kalender', 'oikode-ct-elementor' ),
+			'label'       => __( 'Calendar', 'oikode-ct-elementor' ),
 			'type'        => $cm::SELECT2,
 			'multiple'    => true,
 			'options'     => self::calendar_options(),
 			'label_block' => true,
-			'description' => __( 'Leer = alle ausgewählten Kalender', 'oikode-ct-elementor' ),
+			'description' => __( 'Empty = all selected calendars', 'oikode-ct-elementor' ),
 		] );
 		$this->add_control( 'tags', [
 			'label'       => __( 'Tags', 'oikode-ct-elementor' ),
@@ -183,17 +183,17 @@ class LegacyEventsWidget extends Widget_Base {
 			'multiple'    => true,
 			'options'     => self::tag_options(),
 			'label_block' => true,
-			'description' => __( 'Leer = alle Tags', 'oikode-ct-elementor' ),
+			'description' => __( 'Empty = all tags', 'oikode-ct-elementor' ),
 		] );
 		$this->add_control( 'archive', [
-			'label'        => __( 'Archiv-Modus', 'oikode-ct-elementor' ),
+			'label'        => __( 'Archive mode', 'oikode-ct-elementor' ),
 			'type'         => $cm::SWITCHER,
 			'return_value' => '1',
-			'description'  => __( 'Vergangene Termine anzeigen', 'oikode-ct-elementor' ),
+			'description'  => __( 'Show past events', 'oikode-ct-elementor' ),
 			'condition'    => [ 'view_type!' => [ 'calendar', 'event', 'countdown' ] ],
 		] );
 		$this->add_control( 'event_info', [
-			'label'   => __( 'Info-Modus', 'oikode-ct-elementor' ),
+			'label'   => __( 'Info mode', 'oikode-ct-elementor' ),
 			'type'    => $cm::SELECT,
 			'options' => [
 				'direct'  => 'Direct',
@@ -210,17 +210,17 @@ class LegacyEventsWidget extends Widget_Base {
 
 		// === Anzeige ===
 		$this->start_controls_section( 'display_section', [
-			'label' => __( 'Anzeige', 'oikode-ct-elementor' ),
+			'label' => __( 'Display', 'oikode-ct-elementor' ),
 			'tab'   => $cm::TAB_CONTENT,
 		] );
 
 		foreach ( [
-			'show_location' => __( 'Ort', 'oikode-ct-elementor' ),
-			'show_time'     => __( 'Uhrzeit', 'oikode-ct-elementor' ),
-			'show_calendar' => __( 'Kalendername', 'oikode-ct-elementor' ),
-			'show_services' => __( 'Dienste', 'oikode-ct-elementor' ),
-			'show_image'    => __( 'Bild', 'oikode-ct-elementor' ),
-			'show_info'     => __( 'Beschreibung', 'oikode-ct-elementor' ),
+			'show_location' => __( 'Location', 'oikode-ct-elementor' ),
+			'show_time'     => __( 'Time', 'oikode-ct-elementor' ),
+			'show_calendar' => __( 'Calendar name', 'oikode-ct-elementor' ),
+			'show_services' => __( 'Services', 'oikode-ct-elementor' ),
+			'show_image'    => __( 'Image', 'oikode-ct-elementor' ),
+			'show_info'     => __( 'Description', 'oikode-ct-elementor' ),
 		] as $key => $label ) {
 			$this->add_control( $key, [
 				'label'        => $label,
@@ -232,7 +232,7 @@ class LegacyEventsWidget extends Widget_Base {
 		}
 
 		$this->add_control( 'month_separator', [
-			'label'        => __( 'Monats-Trenner', 'oikode-ct-elementor' ),
+			'label'        => __( 'Month separator', 'oikode-ct-elementor' ),
 			'type'         => $cm::SWITCHER,
 			'return_value' => '1',
 			'default'      => '1',
@@ -248,19 +248,19 @@ class LegacyEventsWidget extends Widget_Base {
 		] );
 
 		$this->add_control( 'color_mode', [
-			'label'   => __( 'Farbmodus', 'oikode-ct-elementor' ),
+			'label'   => __( 'Color mode', 'oikode-ct-elementor' ),
 			'type'    => $cm::SELECT,
 			'options' => [
-				'calendar' => __( 'Kalenderfarben', 'oikode-ct-elementor' ),
+				'calendar' => __( 'Calendar colors', 'oikode-ct-elementor' ),
 				'theme'    => __( 'Theme', 'oikode-ct-elementor' ),
-				'custom'   => __( 'Eigen', 'oikode-ct-elementor' ),
+				'custom'   => __( 'Custom', 'oikode-ct-elementor' ),
 			],
 			'default' => 'theme',
 		] );
 		foreach ( [
-			'color_primary' => __( 'Akzentfarbe', 'oikode-ct-elementor' ),
-			'color_text'    => __( 'Textfarbe', 'oikode-ct-elementor' ),
-			'color_bg'      => __( 'Hintergrund', 'oikode-ct-elementor' ),
+			'color_primary' => __( 'Accent color', 'oikode-ct-elementor' ),
+			'color_text'    => __( 'Text color', 'oikode-ct-elementor' ),
+			'color_bg'      => __( 'Background', 'oikode-ct-elementor' ),
 		] as $key => $label ) {
 			$this->add_control( $key, [
 				'label'     => $label,
@@ -269,15 +269,15 @@ class LegacyEventsWidget extends Widget_Base {
 			] );
 		}
 		$this->add_control( 'radius', [
-			'label' => __( 'Eckenradius (px)', 'oikode-ct-elementor' ),
+			'label' => __( 'Corner radius (px)', 'oikode-ct-elementor' ),
 			'type'  => $cm::NUMBER,
 		] );
 		$this->add_control( 'gap', [
-			'label' => __( 'Abstand (px)', 'oikode-ct-elementor' ),
+			'label' => __( 'Gap (px)', 'oikode-ct-elementor' ),
 			'type'  => $cm::NUMBER,
 		] );
 		$this->add_control( 'extra_class', [
-			'label' => __( 'CSS-Klasse', 'oikode-ct-elementor' ),
+			'label' => __( 'CSS class', 'oikode-ct-elementor' ),
 			'type'  => $cm::TEXT,
 		] );
 

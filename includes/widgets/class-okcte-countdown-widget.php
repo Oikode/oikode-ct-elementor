@@ -29,12 +29,12 @@ class CountdownWidget extends BaseWidget {
 		$cm = Controls_Manager::class;
 
 		$this->start_controls_section( 'content_section', [
-			'label' => __( 'Inhalt', 'oikode-ct-elementor' ),
+			'label' => __( 'Content', 'oikode-ct-elementor' ),
 			'tab'   => $cm::TAB_CONTENT,
 		] );
-		$this->add_event_select( 'event_id', __( 'Automatisch (nächster Termin)', 'oikode-ct-elementor' ) );
+		$this->add_event_select( 'event_id', __( 'Automatic (next event)', 'oikode-ct-elementor' ) );
 		$this->add_control( 'cd_style', [
-			'label'   => __( 'Stil', 'oikode-ct-elementor' ),
+			'label'   => __( 'Style', 'oikode-ct-elementor' ),
 			'type'    => $cm::SELECT,
 			'options' => [
 				'hero'    => 'Hero',
@@ -50,13 +50,13 @@ class CountdownWidget extends BaseWidget {
 
 		$this->add_filter_controls();
 		$this->add_show_controls( [
-			'show_location' => __( 'Ort', 'oikode-ct-elementor' ),
-			'show_time'     => __( 'Uhrzeit', 'oikode-ct-elementor' ),
-			'time_range'    => __( 'Zeitspanne („von – bis")', 'oikode-ct-elementor' ),
-			'show_calendar' => __( 'Kalendername', 'oikode-ct-elementor' ),
-			'show_services' => __( 'Dienste', 'oikode-ct-elementor' ),
-			'show_image'    => __( 'Bild', 'oikode-ct-elementor' ),
-			'show_info'     => __( 'Beschreibung', 'oikode-ct-elementor' ),
+			'show_location' => __( 'Location', 'oikode-ct-elementor' ),
+			'show_time'     => __( 'Time', 'oikode-ct-elementor' ),
+			'time_range'    => __( 'Time range (“from – to”)', 'oikode-ct-elementor' ),
+			'show_calendar' => __( 'Calendar name', 'oikode-ct-elementor' ),
+			'show_services' => __( 'Services', 'oikode-ct-elementor' ),
+			'show_image'    => __( 'Image', 'oikode-ct-elementor' ),
+			'show_info'     => __( 'Description', 'oikode-ct-elementor' ),
 		], [ 'show_location', 'show_time', 'show_calendar', 'show_image', 'show_info' ] );
 		$this->add_design_controls();
 	}
