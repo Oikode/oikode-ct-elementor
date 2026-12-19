@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Oikode CT Elementor 0.3.6\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-25 00:00+0100\n"
+"PO-Revision-Date: 2026-02-25 00:00+0100\n"
+"Last-Translator: Kai Naumann\n"
+"Language-Team: Oikode\n"
+"Language: de_DE_formal\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: manual\n"
+"X-Domain: oikode-ct-elementor\n"
+msgid "0 = full"
+msgstr "0 = vollständig"
+
+msgid "Accent color"
+msgstr "Akzentfarbe"
+
+msgid "Archive mode"
+msgstr "Archiv-Modus"
+
+msgid "Automatic (next event with agenda)"
+msgstr "Automatisch (nächster Termin mit Ablauf)"
+
+msgid "Automatic (next event)"
+msgstr "Automatisch (nächster Termin)"
+
+msgid "Autoplay (sec.)"
+msgstr "Autoplay (Sek.)"
+
+msgid "Background"
+msgstr "Hintergrund"
+
+msgid "CSS class"
+msgstr "CSS-Klasse"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Calendar colors"
+msgstr "Kalenderfarben"
+
+msgid "Calendar name"
+msgstr "Kalendername"
+
+msgid "Calendar view"
+msgstr "Kalender-Ansicht"
+
+msgid "Carousel"
+msgstr "Karussell"
+
+msgid "Carousel variant"
+msgstr "Karussell-Variante"
+
+msgid "ChurchTools: Agenda"
+msgstr "ChurchTools: Ablauf"
+
+msgid "ChurchTools: Calendar"
+msgstr "ChurchTools: Kalender"
+
+msgid "ChurchTools: Carousel"
+msgstr "ChurchTools: Karussell"
+
+msgid "ChurchTools: Countdown"
+msgstr "ChurchTools: Countdown"
+
+msgid "ChurchTools: Event"
+msgstr "ChurchTools: Termin"
+
+msgid "ChurchTools: Events"
+msgstr "ChurchTools: Termine"
+
+msgid "ChurchTools: Events (legacy)"
+msgstr "ChurchTools: Termine (alt)"
+
+msgid "ChurchTools: Grid"
+msgstr "ChurchTools: Raster"
+
+msgid "ChurchTools: Groups"
+msgstr "ChurchTools: Gruppen"
+
+msgid "Color mode"
+msgstr "Farbmodus"
+
+msgid "Columns"
+msgstr "Spalten"
+
+msgid "Columns / slides"
+msgstr "Spalten / Slides"
+
+msgid "Content"
+msgstr "Inhalt"
+
+msgid "Corner radius (px)"
+msgstr "Eckenradius (px)"
+
+msgid "Count"
+msgstr "Anzahl"
+
+msgid "Countdown"
+msgstr "Countdown"
+
+msgid "Countdown style"
+msgstr "Countdown-Stil"
+
+msgid "Custom"
+msgstr "Eigen"
+
+msgid "Custom title"
+msgstr "Eigener Titel"
+
+msgid "Day"
+msgstr "Tag"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Display"
+msgstr "Anzeige"
+
+msgid "Duration of items"
+msgstr "Dauer der Einträge"
+
+msgid "Empty = all approved groups"
+msgstr "Leer = alle freigegebenen Gruppen"
+
+msgid "Empty = all selected calendars"
+msgstr "Leer = alle ausgewählten Kalender"
+
+msgid "Empty = all tags"
+msgstr "Leer = alle Tags"
+
+msgid "Empty = all types"
+msgstr "Leer = alle Typen"
+
+msgid "Empty = event title"
+msgstr "Leer = Termin-Titel"
+
+msgid "End time in badge/tooltip (“from – to”)"
+msgstr "Endzeit in Badge/Tooltip („von – bis\")"
+
+msgid "Event"
+msgstr "Termin"
+
+msgid "Event style"
+msgstr "Termin-Stil"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Gap (px)"
+msgstr "Abstand (px)"
+
+msgid "Global allowlist"
+msgstr "Globale Freigabeliste"
+
+msgid "Grid"
+msgstr "Raster"
+
+msgid "Grid style"
+msgstr "Raster-Stil"
+
+msgid "Groups"
+msgstr "Gruppen"
+
+msgid "Header (title + date)"
+msgstr "Kopfzeile (Titel + Datum)"
+
+msgid "Headings"
+msgstr "Überschriften"
+
+msgid "Hide title patterns"
+msgstr "Titel-Muster ausblenden"
+
+msgid "Highlight songs"
+msgstr "Lieder hervorheben"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "In day view/tooltip"
+msgstr "In Tagesansicht/Tooltip"
+
+msgid "In detail modal, when coordinates exist"
+msgstr "Im Detail-Modal, wenn Koordinaten vorhanden"
+
+msgid "Info mode"
+msgstr "Info-Modus"
+
+msgid "Items before start (e.g. rehearsal)"
+msgstr "Einträge vor Beginn (z. B. Probe)"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Leaders/contact persons"
+msgstr "Leiter/Kontaktpersonen"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Location"
+msgstr "Ort"
+
+msgid "Map (OpenStreetMap)"
+msgstr "Karte (OpenStreetMap)"
+
+msgid "Meeting time/weekday"
+msgstr "Treffzeit/Wochentag"
+
+msgid "Month"
+msgstr "Monat"
+
+msgid "Month separator"
+msgstr "Monats-Trenner"
+
+msgid "More"
+msgstr "Weiteres"
+
+msgid "Notes"
+msgstr "Notizen"
+
+msgid "Off = bypass filter (for internal pages)"
+msgstr "Aus = Filter umgehen (für interne Seiten)"
+
+msgid "Oikode ChurchTools"
+msgstr "Oikode ChurchTools"
+
+msgid "Oikode ChurchTools Suite – Elementor:"
+msgstr "Oikode ChurchTools Suite – Elementor:"
+
+msgid "Only item types"
+msgstr "Nur Eintrag-Typen"
+
+msgid "Only title pattern"
+msgstr "Nur Titel-Muster"
+
+msgid "Services"
+msgstr "Dienste"
+
+msgid "Services in detail modal"
+msgstr "Dienste im Detail-Modal"
+
+msgid "Show past events"
+msgstr "Vergangene Termine anzeigen"
+
+msgid "Show time range"
+msgstr "Zeitspanne anzeigen"
+
+msgid "Single event"
+msgstr "Einzeltermin"
+
+msgid "Slides per view"
+msgstr "Slides pro Ansicht"
+
+msgid "Song details (author/CCLI)"
+msgstr "Lied-Details (Autor/CCLI)"
+
+msgid "Songs"
+msgstr "Lieder"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Subheadings"
+msgstr "Zwischenüberschriften"
+
+msgid "Tags"
+msgstr "Tags"
+
+msgid "Text color"
+msgstr "Textfarbe"
+
+msgid "Texts"
+msgstr "Texte"
+
+msgid "Theme"
+msgstr "Theme"
+
+msgid "This widget requires the “Oikode ChurchTools Integration Suite” plugin (oikode-ct-suite)."
+msgstr "Das Widget benötigt das Plugin „Oikode ChurchTools Integration Suite\" (oikode-ct-suite)."
+
+msgid "Time"
+msgstr "Uhrzeit"
+
+msgid "Time range (“from – to”)"
+msgstr "Zeitspanne („von – bis\")"
+
+msgid "Times"
+msgstr "Uhrzeiten"
+
+msgid "Trim description (chars)"
+msgstr "Beschreibung kürzen (Zeichen)"
+
+msgid "Variant"
+msgstr "Variante"
+
+msgid "View"
+msgstr "Ansicht"
+
+msgid "Week"
+msgstr "Woche"
+
+msgid "e.g. “Band rehearsal,Time:*”"
+msgstr "z. B. „Musikprobe,Zeit:*\""
+
+msgid "e.g. “Sermon*,Reading*”"
+msgstr "z. B. „Predigt*,Lesung*\""
+
