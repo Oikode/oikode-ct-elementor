@@ -19,7 +19,7 @@ jobs:
       - name: Create ZIP
         run: |
           mkdir -p release/oikode-ct-elementor
-          cp -r includes *.php *.txt *.md LICENSE release/oikode-ct-elementor/ 2>/dev/null || true
+          cp -r includes languages *.php *.txt *.md LICENSE release/oikode-ct-elementor/ 2>/dev/null || true
           cd release
           zip -r oikode-ct-elementor.zip oikode-ct-elementor
 
