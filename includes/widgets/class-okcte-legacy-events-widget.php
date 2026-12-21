@@ -221,6 +221,7 @@ class LegacyEventsWidget extends Widget_Base {
 			'show_services' => __( 'Services', 'oikode-ct-elementor' ),
 			'show_image'    => __( 'Image', 'oikode-ct-elementor' ),
 			'show_info'     => __( 'Description', 'oikode-ct-elementor' ),
+			'show_tags'     => __( 'Tags', 'oikode-ct-elementor' ),
 		] as $key => $label ) {
 			$this->add_control( $key, [
 				'label'        => $label,
@@ -382,7 +383,7 @@ class LegacyEventsWidget extends Widget_Base {
 		// show_* nur auswerten, wo die Controls sichtbar sind (in event/
 		// countdown-Ansichten ausgeblendet -> dort Shortcode-Defaults lassen).
 		if ( ! in_array( $v, [ 'event', 'countdown' ], true ) ) {
-			foreach ( [ 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info' ] as $flag ) {
+			foreach ( [ 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info', 'show_tags' ] as $flag ) {
 				$atts[ $flag ] = '1' === (string) ( $s[ $flag ] ?? '' ) ? '1' : '0';
 			}
 		}

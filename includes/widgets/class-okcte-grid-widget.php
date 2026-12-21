@@ -59,6 +59,7 @@ class GridWidget extends BaseWidget {
 			'show_services' => __( 'Services', 'oikode-ct-elementor' ),
 			'show_image'    => __( 'Image', 'oikode-ct-elementor' ),
 			'show_info'     => __( 'Description', 'oikode-ct-elementor' ),
+			'show_tags'     => __( 'Tags', 'oikode-ct-elementor' ),
 		], [ 'show_map', 'show_location', 'show_time', 'show_image' ],
 			[ 'show_map' => [ 'event_info' => [ 'click', 'icon' ] ] ] );
 		$this->add_design_controls();
@@ -73,7 +74,7 @@ class GridWidget extends BaseWidget {
 			'event_info' => (string) ( $s['event_info'] ?? '' ),
 		],
 			$this->filter_atts( $s ),
-			$this->show_atts( $s, [ 'show_map', 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info' ] ),
+			$this->show_atts( $s, [ 'show_map', 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info', 'show_tags' ] ),
 			$this->design_atts( $s )
 		) );
 	}
