@@ -3,7 +3,7 @@ Contributors: oikode
 Tags: churchtools, elementor, events, calendar
 Requires at least: 6.4
 Requires PHP: 8.2
-Stable tag: 0.3.7
+Stable tag: 0.3.8
 License: GPLv3 or later
 
 Elementor-Widgets für die Oikode ChurchTools Integration Suite – Termine, Kalender, Ablauf und Gruppen direkt in Elementor.
@@ -17,6 +17,17 @@ Die Ausgabe entspricht den Blöcken und Shortcodes der Suite (gleiche Daten, gle
 Benötigt: Elementor + Oikode ChurchTools Integration Suite (aktiv).
 
 == Changelog ==
+
+= 0.3.8 =
+* Neu: „Zeitspanne (von – bis)"-Schalter in den Widgets Termine, Raster und Karussell sowie im Legacy-Widget (Shortcode konnte es bereits)
+* Neu: Datums-Filter „Von"/„Bis" (DATE_TIME) in den Widgets Termine, Raster und Karussell — übergibt date_from/date_to an den Shortcode (Suite ≥ 0.13.4)
+* Neu: „Tags"-Schalter (show_tags) in Raster, Karussell und Legacy-Widget — Event-Tags als Badges (Suite ≥ 0.13.3)
+
+= 0.3.7 =
+* Übersetzungen de_DE + de_DE_formal (po/mo + JED-JSONs)
+
+= 0.3.6 =
+* „Karte (OpenStreetMap)"-Schalter nur bei Event-Info Klick/Icon sichtbar (passend zu den Gutenberg-Blocks)
 
 = 0.3.5 =
 * Neu: Schalter „Karte (OpenStreetMap)“ in den Widgets Termine, Grid, Karussell und Kalender (Detail-Modal)
