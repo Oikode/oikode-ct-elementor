@@ -83,8 +83,8 @@ abstract class BaseWidget extends Widget_Base {
 		] );
 	}
 
-	/** Filter-Sektion: Kalender/Tags (+ optional Archiv, Info-Modus). */
-	protected function add_filter_controls( bool $archive = false, bool $event_info = false, bool $with_tags = true ): void {
+	/** Filter-Sektion: Kalender/Tags (+ optional Archiv, Info-Modus, Zeitraum). */
+	protected function add_filter_controls( bool $archive = false, bool $event_info = false, bool $with_tags = true, bool $date_range = false ): void {
 		$cm = Controls_Manager::class;
 		$this->start_controls_section( 'filter_section', [
 			'label' => __( 'Filter', 'oikode-ct-elementor' ),
@@ -114,6 +114,20 @@ abstract class BaseWidget extends Widget_Base {
 				'type'         => $cm::SWITCHER,
 				'return_value' => '1',
 				'description'  => __( 'Show past events', 'oikode-ct-elementor' ),
+			] );
+		}
+		if ( $date_range ) {
+			$this->add_control( 'date_from', [
+				'label'       => __( 'From (date)', 'oikode-ct-elementor' ),
+				'type'        => $cm::DATE_TIME,
+				'label_block' => true,
+				'description' => __( 'Optional – overrides the default window', 'oikode-ct-elementor' ),
+			] );
+			$this->add_control( 'date_to', [
+				'label'       => __( 'To (date)', 'oikode-ct-elementor' ),
+				'type'        => $cm::DATE_TIME,
+				'label_block' => true,
+				'description' => __( 'Optional – inclusive end of day', 'oikode-ct-elementor' ),
 			] );
 		}
 		if ( $event_info ) {
@@ -228,6 +242,11 @@ abstract class BaseWidget extends Widget_Base {
 		}
 		if ( '1' === (string) ( $s['archive'] ?? '' ) ) {
 			$atts['archive'] = '1';
+		}
+		foreach ( [ 'date_from', 'date_to' ] as $dk ) {
+			if ( '' !== (string) ( $s[ $dk ] ?? '' ) ) {
+				$atts[ $dk ] = (string) $s[ $dk ];
+			}
 		}
 		return $atts;
 	}

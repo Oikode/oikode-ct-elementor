@@ -63,7 +63,7 @@ class CarouselWidget extends BaseWidget {
 		] );
 		$this->end_controls_section();
 
-		$this->add_filter_controls( true );
+		$this->add_filter_controls( true, false, true, true );
 		$this->add_show_controls( [
 			'show_location' => __( 'Location', 'oikode-ct-elementor' ),
 			'show_time'     => __( 'Time', 'oikode-ct-elementor' ),

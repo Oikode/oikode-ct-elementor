@@ -192,6 +192,14 @@ class LegacyEventsWidget extends Widget_Base {
 			'description'  => __( 'Show past events', 'oikode-ct-elementor' ),
 			'condition'    => [ 'view_type!' => [ 'calendar', 'event', 'countdown' ] ],
 		] );
+		foreach ( [ 'date_from' => __( 'From (date)', 'oikode-ct-elementor' ), 'date_to' => __( 'To (date)', 'oikode-ct-elementor' ) ] as $dk => $dl ) {
+			$this->add_control( $dk, [
+				'label'       => $dl,
+				'type'        => $cm::DATE_TIME,
+				'label_block' => true,
+				'condition'   => [ 'view_type' => [ 'list', 'grid', 'carousel' ] ],
+			] );
+		}
 		$this->add_control( 'event_info', [
 			'label'   => __( 'Info mode', 'oikode-ct-elementor' ),
 			'type'    => $cm::SELECT,
@@ -373,6 +381,11 @@ class LegacyEventsWidget extends Widget_Base {
 		}
 		if ( '1' === (string) ( $s['archive'] ?? '' ) ) {
 			$atts['archive'] = '1';
+		}
+		foreach ( [ 'date_from', 'date_to' ] as $dk ) {
+			if ( '' !== (string) ( $s[ $dk ] ?? '' ) ) {
+				$put( $dk, $s[ $dk ] );
+			}
 		}
 		// SELECT2-Multiple liefert Arrays -> kommagetrennt wie im Shortcode.
 		$put( 'calendar', is_array( $s['calendar'] ?? null ) ? implode( ',', $s['calendar'] ) : ( $s['calendar'] ?? '' ) );
