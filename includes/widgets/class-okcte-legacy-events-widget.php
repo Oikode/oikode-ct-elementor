@@ -223,6 +223,7 @@ class LegacyEventsWidget extends Widget_Base {
 		] );
 
 		foreach ( [
+			'time_range'    => __( 'Time range (“from – to”)', 'oikode-ct-elementor' ),
 			'show_location' => __( 'Location', 'oikode-ct-elementor' ),
 			'show_time'     => __( 'Time', 'oikode-ct-elementor' ),
 			'show_calendar' => __( 'Calendar name', 'oikode-ct-elementor' ),
@@ -396,7 +397,7 @@ class LegacyEventsWidget extends Widget_Base {
 		// show_* nur auswerten, wo die Controls sichtbar sind (in event/
 		// countdown-Ansichten ausgeblendet -> dort Shortcode-Defaults lassen).
 		if ( ! in_array( $v, [ 'event', 'countdown' ], true ) ) {
-			foreach ( [ 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info', 'show_tags' ] as $flag ) {
+			foreach ( [ 'time_range', 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info', 'show_tags' ] as $flag ) {
 				$atts[ $flag ] = '1' === (string) ( $s[ $flag ] ?? '' ) ? '1' : '0';
 			}
 		}

@@ -53,6 +53,7 @@ class GridWidget extends BaseWidget {
 
 		$this->add_filter_controls( true, true, true, true );
 		$this->add_show_controls( [
+			'time_range'    => __( 'Time range (“from – to”)', 'oikode-ct-elementor' ),
 			'show_location' => __( 'Location', 'oikode-ct-elementor' ),
 			'show_time'     => __( 'Time', 'oikode-ct-elementor' ),
 			'show_calendar' => __( 'Calendar name', 'oikode-ct-elementor' ),
@@ -74,7 +75,7 @@ class GridWidget extends BaseWidget {
 			'event_info' => (string) ( $s['event_info'] ?? '' ),
 		],
 			$this->filter_atts( $s ),
-			$this->show_atts( $s, [ 'show_map', 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info', 'show_tags' ] ),
+			$this->show_atts( $s, [ 'show_map', 'time_range', 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info', 'show_tags' ] ),
 			$this->design_atts( $s )
 		) );
 	}

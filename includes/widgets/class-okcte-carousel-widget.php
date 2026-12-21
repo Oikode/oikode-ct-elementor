@@ -65,6 +65,7 @@ class CarouselWidget extends BaseWidget {
 
 		$this->add_filter_controls( true, false, true, true );
 		$this->add_show_controls( [
+			'time_range'    => __( 'Time range (“from – to”)', 'oikode-ct-elementor' ),
 			'show_location' => __( 'Location', 'oikode-ct-elementor' ),
 			'show_time'     => __( 'Time', 'oikode-ct-elementor' ),
 			'show_calendar' => __( 'Calendar name', 'oikode-ct-elementor' ),
@@ -85,7 +86,7 @@ class CarouselWidget extends BaseWidget {
 			'limit'             => (int) ( $s['limit'] ?? 8 ),
 		],
 			$this->filter_atts( $s ),
-			$this->show_atts( $s, [ 'show_map', 'show_location', 'show_time', 'show_calendar', 'show_image', 'show_info', 'show_tags' ] ),
+			$this->show_atts( $s, [ 'show_map', 'time_range', 'show_location', 'show_time', 'show_calendar', 'show_image', 'show_info', 'show_tags' ] ),
 			$this->design_atts( $s )
 		) );
 	}
