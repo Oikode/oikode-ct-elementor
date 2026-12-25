@@ -13,6 +13,10 @@ defined( 'ABSPATH' ) || exit;
 
 class AgendaWidget extends BaseWidget {
 
+	protected static function module(): string {
+		return 'agenda';
+	}
+
 	public function get_name(): string {
 		return 'okcts_agenda';
 	}

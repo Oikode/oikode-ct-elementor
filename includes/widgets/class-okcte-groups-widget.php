@@ -13,6 +13,10 @@ defined( 'ABSPATH' ) || exit;
 
 class GroupsWidget extends BaseWidget {
 
+	protected static function module(): string {
+		return 'groups';
+	}
+
 	public function get_name(): string {
 		return 'okcts_groups';
 	}

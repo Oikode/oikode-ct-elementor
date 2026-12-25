@@ -23,6 +23,22 @@ abstract class BaseWidget extends Widget_Base {
 		return [ 'churchtools', 'oikode', 'termine' ];
 	}
 
+	/**
+	 * Zugehöriges Suite-Modul ('' = keines). Deaktivierte Module verstecken
+	 * das Widget im Panel – bestehende Instanzen rendern weiter.
+	 */
+	protected static function module(): string {
+		return '';
+	}
+
+	public function show_in_panel() {
+		$module = static::module();
+		if ( '' === $module || ! function_exists( 'okcts_module_enabled' ) ) {
+			return parent::show_in_panel();
+		}
+		return okcts_module_enabled( $module );
+	}
+
 	/* ---------------------------------------------------------------
 	 * Optionsquellen: Public-API der Suite (KONZEPT §5), keine Internals.
 	 * ------------------------------------------------------------- */
