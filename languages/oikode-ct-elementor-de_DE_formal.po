@@ -319,3 +319,24 @@ msgstr "Kategorie-Filter"
 
 msgid "Collapsible calendar chips above the calendar"
 msgstr "Aufklappbare Kalender-Chips über dem Kalender"
+
+msgid "Oikode ChurchTools Suite – Elementor"
+msgstr "Oikode ChurchTools Suite – Elementor"
+
+msgid "Elementor-Widgets für die Oikode ChurchTools Integration Suite – Termine, Kalender, Ablauf und Gruppen direkt in Elementor."
+msgstr "Elementor-Widgets für die Oikode ChurchTools Integration Suite – Termine, Kalender, Ablauf und Gruppen direkt in Elementor."
+
+msgid "Oikode"
+msgstr "Oikode"
+
+msgid "From (date)"
+msgstr "Von (Datum)"
+
+msgid "Optional – overrides the default window"
+msgstr "Optional – überschreibt das Standard-Zeitfenster"
+
+msgid "To (date)"
+msgstr "Bis (Datum)"
+
+msgid "Optional – inclusive end of day"
+msgstr "Optional – inklusive Tagesende"
