@@ -313,3 +313,9 @@ msgstr "z. B. „Musikprobe,Zeit:*\""
 msgid "e.g. “Sermon*,Reading*”"
 msgstr "z. B. „Predigt*,Lesung*\""
 
+
+msgid "Category filter"
+msgstr "Kategorie-Filter"
+
+msgid "Collapsible calendar chips above the calendar"
+msgstr "Aufklappbare Kalender-Chips über dem Kalender"

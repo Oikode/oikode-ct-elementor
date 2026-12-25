@@ -42,6 +42,12 @@ class CalendarWidget extends BaseWidget {
 			],
 			'default' => 'month',
 		] );
+		$this->add_control( 'show_filter', [
+			'label'        => __( 'Category filter', 'oikode-ct-elementor' ),
+			'type'         => $cm::SWITCHER,
+			'return_value' => '1',
+			'description'  => __( 'Collapsible calendar chips above the calendar', 'oikode-ct-elementor' ),
+		] );
 		$this->add_control( 'time_range', [
 			'label'        => __( 'Show time range', 'oikode-ct-elementor' ),
 			'type'         => $cm::SWITCHER,
@@ -82,7 +88,7 @@ class CalendarWidget extends BaseWidget {
 			'event_info' => (string) ( $s['event_info'] ?? '' ),
 		],
 			$this->filter_atts( $s ),
-			$this->show_atts( $s, [ 'time_range', 'show_calendar', 'show_services', 'show_map' ] ),
+			$this->show_atts( $s, [ 'time_range', 'show_calendar', 'show_services', 'show_map', 'show_filter' ] ),
 			$this->design_atts( $s )
 		) );
 	}

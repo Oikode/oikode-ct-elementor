@@ -3,7 +3,7 @@ Contributors: oikode
 Tags: churchtools, elementor, events, calendar
 Requires at least: 6.4
 Requires PHP: 8.2
-Stable tag: 0.3.8
+Stable tag: 0.3.9
 License: GPLv3 or later
 
 Elementor-Widgets für die Oikode ChurchTools Integration Suite – Termine, Kalender, Ablauf und Gruppen direkt in Elementor.
@@ -17,6 +17,9 @@ Die Ausgabe entspricht den Blöcken und Shortcodes der Suite (gleiche Daten, gle
 Benötigt: Elementor + Oikode ChurchTools Integration Suite (aktiv).
 
 == Changelog ==
+
+= 0.3.9 =
+* Neu: „Kategorie-Filter"-Schalter (show_filter) im Kalender-Widget und im Legacy-Widget bei Ansicht „Kalender" — aufklappbare Kalender-Chips ueber dem Kalender (Suite >= 0.14.0)
 
 = 0.3.8 =
 * Neu: „Zeitspanne (von – bis)"-Schalter in den Widgets Termine, Raster und Karussell sowie im Legacy-Widget (Shortcode konnte es bereits)

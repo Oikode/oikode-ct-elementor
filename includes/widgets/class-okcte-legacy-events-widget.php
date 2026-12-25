@@ -90,6 +90,13 @@ class LegacyEventsWidget extends Widget_Base {
 			'default'   => 'month',
 			'condition' => [ 'view_type' => 'calendar' ],
 		] );
+		$this->add_control( 'show_filter', [
+			'label'        => __( 'Category filter', 'oikode-ct-elementor' ),
+			'type'         => $cm::SWITCHER,
+			'return_value' => '1',
+			'description'  => __( 'Collapsible calendar chips above the calendar', 'oikode-ct-elementor' ),
+			'condition'    => [ 'view_type' => 'calendar' ],
+		] );
 		$this->add_control( 'carousel_variant', [
 			'label'     => __( 'Carousel variant', 'oikode-ct-elementor' ),
 			'type'      => $cm::SELECT,
@@ -351,6 +358,7 @@ class LegacyEventsWidget extends Widget_Base {
 			case 'calendar':
 				$sc = 'okcts_calendar';
 				$put( 'view', $s['cal_view'] );
+				$atts['show_filter'] = '1' === (string) ( $s['show_filter'] ?? '' ) ? '1' : '0';
 				break;
 			case 'event':
 				$sc = 'okcts_event';
