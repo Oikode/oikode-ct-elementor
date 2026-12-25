@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 abstract class BaseWidget extends Widget_Base {
 
 	public function get_categories(): array {
-		return [ 'oikode-churchtools' ];
+		return [ 'oikode' ];
 	}
 
 	public function get_keywords(): array {

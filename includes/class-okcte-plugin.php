@@ -34,11 +34,12 @@ final class Plugin {
 	}
 
 	/**
-	 * Eigene Widget-Kategorie „Oikode ChurchTools".
+	 * Gemeinsame Widget-Kategorie „oikode" (mit oikode-forms etc.).
+	 * add_category() ist per Slug gekeyed → mehrfache Registrierung harmlos.
 	 */
 	public function register_category( $elements_manager ): void {
-		$elements_manager->add_category( 'oikode-churchtools', [
-			'title' => __( 'Oikode ChurchTools', 'oikode-ct-elementor' ),
+		$elements_manager->add_category( 'oikode', [
+			'title' => 'oikode',
 			'icon'  => 'fa fa-plug',
 		] );
 		$this->move_category_up( $elements_manager );
@@ -54,11 +55,11 @@ final class Plugin {
 			$prop = new \ReflectionProperty( $elements_manager, 'categories' );
 			$prop->setAccessible( true );
 			$cats = $prop->getValue( $elements_manager );
-			if ( ! is_array( $cats ) || ! isset( $cats['oikode-churchtools'] ) ) {
+			if ( ! is_array( $cats ) || ! isset( $cats['oikode'] ) ) {
 				return;
 			}
-			$ours = [ 'oikode-churchtools' => $cats['oikode-churchtools'] ];
-			unset( $cats['oikode-churchtools'] );
+			$ours = [ 'oikode' => $cats['oikode'] ];
+			unset( $cats['oikode'] );
 			// Direkt hinter Favoriten: init_categories() promoted custom-widgets
 			// und pro-elements erst nach diesem Hook über die Atomic-Kategorien,
 			// also rutschen wir mit Index 1 noch über sie.
