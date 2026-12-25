@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: oikode-ct-elementor\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Oikode ChurchTools Suite – Elementor"
+msgstr "Oikode ChurchTools Suite – Elementor"
+
+msgid "Elementor-Widgets für die Oikode ChurchTools Integration Suite – Termine, Kalender, Ablauf und Gruppen direkt in Elementor."
+msgstr "Elementor-Widgets für die Oikode ChurchTools Integration Suite – Termine, Kalender, Ablauf und Gruppen direkt in Elementor."
+
+msgid "Oikode"
+msgstr "Oikode"
+
+msgid "Oikode ChurchTools Suite – Elementor:"
+msgstr "Oikode ChurchTools Suite – Elementor:"
+
+msgid "This widget requires the “Oikode ChurchTools Integration Suite” plugin (oikode-ct-suite)."
+msgstr "This widget requires the “Oikode ChurchTools Integration Suite” plugin (oikode-ct-suite)."
+
+msgid "ChurchTools: Agenda"
+msgstr "ChurchTools: Agenda"
+
+msgid "Content"
+msgstr "Content"
+
+msgid "Automatic (next event with agenda)"
+msgstr "Automatic (next event with agenda)"
+
+msgid "Custom title"
+msgstr "Custom title"
+
+msgid "Empty = event title"
+msgstr "Empty = event title"
+
+msgid "Only item types"
+msgstr "Only item types"
+
+msgid "Headings"
+msgstr "Headings"
+
+msgid "Texts"
+msgstr "Texts"
+
+msgid "Songs"
+msgstr "Songs"
+
+msgid "Empty = all types"
+msgstr "Empty = all types"
+
+msgid "Only title pattern"
+msgstr "Only title pattern"
+
+msgid "e.g. “Sermon*,Reading*”"
+msgstr "e.g. “Sermon*,Reading*”"
+
+msgid "Hide title patterns"
+msgstr "Hide title patterns"
+
+msgid "e.g. “Band rehearsal,Time:*”"
+msgstr "e.g. “Band rehearsal,Time:*”"
+
+msgid "Global allowlist"
+msgstr "Global allowlist"
+
+msgid "Off = bypass filter (for internal pages)"
+msgstr "Off = bypass filter (for internal pages)"
+
+msgid "Header (title + date)"
+msgstr "Header (title + date)"
+
+msgid "Times"
+msgstr "Times"
+
+msgid "Highlight songs"
+msgstr "Highlight songs"
+
+msgid "Song details (author/CCLI)"
+msgstr "Song details (author/CCLI)"
+
+msgid "Items before start (e.g. rehearsal)"
+msgstr "Items before start (e.g. rehearsal)"
+
+msgid "Subheadings"
+msgstr "Subheadings"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Duration of items"
+msgstr "Duration of items"
+
+msgid "Event"
+msgstr "Event"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Calendar"
+msgstr "Calendar"
+
+msgid "Empty = all selected calendars"
+msgstr "Empty = all selected calendars"
+
+msgid "Tags"
+msgstr "Tags"
+
+msgid "Empty = all tags"
+msgstr "Empty = all tags"
+
+msgid "Archive mode"
+msgstr "Archive mode"
+
+msgid "Show past events"
+msgstr "Show past events"
+
+msgid "From (date)"
+msgstr "From (date)"
+
+msgid "Optional – overrides the default window"
+msgstr "Optional – overrides the default window"
+
+msgid "To (date)"
+msgstr "To (date)"
+
+msgid "Optional – inclusive end of day"
+msgstr "Optional – inclusive end of day"
+
+msgid "Info mode"
+msgstr "Info mode"
+
+msgid "Display"
+msgstr "Display"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Color mode"
+msgstr "Color mode"
+
+msgid "Calendar colors"
+msgstr "Calendar colors"
+
+msgid "Theme"
+msgstr "Theme"
+
+msgid "Custom"
+msgstr "Custom"
+
+msgid "Accent color"
+msgstr "Accent color"
+
+msgid "Text color"
+msgstr "Text color"
+
+msgid "Background"
+msgstr "Background"
+
+msgid "Corner radius (px)"
+msgstr "Corner radius (px)"
+
+msgid "Gap (px)"
+msgstr "Gap (px)"
+
+msgid "CSS class"
+msgstr "CSS class"
+
+msgid "ChurchTools: Calendar"
+msgstr "ChurchTools: Calendar"
+
+msgid "View"
+msgstr "View"
+
+msgid "Month"
+msgstr "Month"
+
+msgid "Week"
+msgstr "Week"
+
+msgid "Day"
+msgstr "Day"
+
+msgid "Category filter"
+msgstr "Category filter"
+
+msgid "Collapsible calendar chips above the calendar"
+msgstr "Collapsible calendar chips above the calendar"
+
+msgid "Show time range"
+msgstr "Show time range"
+
+msgid "End time in badge/tooltip (“from – to”)"
+msgstr "End time in badge/tooltip (“from – to”)"
+
+msgid "Calendar name"
+msgstr "Calendar name"
+
+msgid "In day view/tooltip"
+msgstr "In day view/tooltip"
+
+msgid "Services in detail modal"
+msgstr "Services in detail modal"
+
+msgid "Map (OpenStreetMap)"
+msgstr "Map (OpenStreetMap)"
+
+msgid "In detail modal, when coordinates exist"
+msgstr "In detail modal, when coordinates exist"
+
+msgid "ChurchTools: Carousel"
+msgstr "ChurchTools: Carousel"
+
+msgid "Variant"
+msgstr "Variant"
+
+msgid "Autoplay (sec.)"
+msgstr "Autoplay (sec.)"
+
+msgid "Slides per view"
+msgstr "Slides per view"
+
+msgid "Count"
+msgstr "Count"
+
+msgid "Time range (“from – to”)"
+msgstr "Time range (“from – to”)"
+
+msgid "Location"
+msgstr "Location"
+
+msgid "Time"
+msgstr "Time"
+
+msgid "Image"
+msgstr "Image"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "ChurchTools: Countdown"
+msgstr "ChurchTools: Countdown"
+
+msgid "Automatic (next event)"
+msgstr "Automatic (next event)"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Services"
+msgstr "Services"
+
+msgid "ChurchTools: Event"
+msgstr "ChurchTools: Event"
+
+msgid "ChurchTools: Events"
+msgstr "ChurchTools: Events"
+
+msgid "Month separator"
+msgstr "Month separator"
+
+msgid "ChurchTools: Grid"
+msgstr "ChurchTools: Grid"
+
+msgid "Columns"
+msgstr "Columns"
+
+msgid "ChurchTools: Groups"
+msgstr "ChurchTools: Groups"
+
+msgid "Groups"
+msgstr "Groups"
+
+msgid "Empty = all approved groups"
+msgstr "Empty = all approved groups"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Grid"
+msgstr "Grid"
+
+msgid "List"
+msgstr "List"
+
+msgid "Meeting time/weekday"
+msgstr "Meeting time/weekday"
+
+msgid "Leaders/contact persons"
+msgstr "Leaders/contact persons"
+
+msgid "More"
+msgstr "More"
+
+msgid "Trim description (chars)"
+msgstr "Trim description (chars)"
+
+msgid "0 = full"
+msgstr "0 = full"
+
+msgid "ChurchTools: Events (legacy)"
+msgstr "ChurchTools: Events (legacy)"
+
+msgid "Single event"
+msgstr "Single event"
+
+msgid "Carousel"
+msgstr "Carousel"
+
+msgid "Countdown"
+msgstr "Countdown"
+
+msgid "Grid style"
+msgstr "Grid style"
+
+msgid "Calendar view"
+msgstr "Calendar view"
+
+msgid "Carousel variant"
+msgstr "Carousel variant"
+
+msgid "Countdown style"
+msgstr "Countdown style"
+
+msgid "Event style"
+msgstr "Event style"
+
+msgid "Columns / slides"
+msgstr "Columns / slides"
+
+msgid "ChurchTools: Preset"
+msgstr "ChurchTools: Preset"
+
+msgid "Preset"
+msgstr "Preset"
+
+msgid "Manage presets under ChurchTools → Shortcodes → Presets."
+msgstr "Manage presets under ChurchTools → Shortcodes → Presets."
+
+msgid "— Choose preset —"
+msgstr "— Choose preset —"
+
