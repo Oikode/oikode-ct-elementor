@@ -87,6 +87,7 @@ final class Plugin {
 			Widgets\CountdownWidget::class,
 			Widgets\AgendaWidget::class,
 			Widgets\GroupsWidget::class,
+			Widgets\PresetWidget::class,
 			Widgets\LegacyEventsWidget::class,
 		] as $cls ) {
 			$widgets_manager->register( new $cls() );

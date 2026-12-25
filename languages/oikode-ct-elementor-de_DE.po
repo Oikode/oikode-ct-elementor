@@ -340,3 +340,15 @@ msgstr "Bis (Datum)"
 
 msgid "Optional – inclusive end of day"
 msgstr "Optional – inklusive Tagesende"
+
+msgid "ChurchTools: Preset"
+msgstr "ChurchTools: Preset"
+
+msgid "Preset"
+msgstr "Preset"
+
+msgid "Manage presets under ChurchTools → Shortcodes → Presets."
+msgstr "Presets unter ChurchTools → Shortcodes → Presets verwalten."
+
+msgid "— Choose preset —"
+msgstr "— Preset wählen —"
