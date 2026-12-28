@@ -2,10 +2,10 @@
 /**
  * Plugin Name:       Oikode ChurchTools Suite – Elementor
  * Description:       Elementor-Widgets für die Oikode ChurchTools Integration Suite – Termine, Kalender, Ablauf und Gruppen direkt in Elementor.
- * Version:           0.3.13
+ * Version:           0.3.14
  * Requires at least: 6.4
  * Requires PHP:      8.2
- * Requires Plugins:  elementor
+ * Requires Plugins:  elementor, oikode-ct-suite
  * Author:            Oikode
  * License:           GPL-3.0-or-later
  * Text Domain:       oikode-ct-elementor
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OKCTE_VERSION', '0.3.13' );
+define( 'OKCTE_VERSION', '0.3.14' );
 define( 'OKCTE_FILE', __FILE__ );
 define( 'OKCTE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OKCTE_URL', plugin_dir_url( __FILE__ ) );
