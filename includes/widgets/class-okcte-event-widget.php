@@ -51,7 +51,7 @@ class EventWidget extends BaseWidget {
 			'show_services' => __( 'Services', 'oikode-ct-elementor' ),
 			'show_agenda'   => __( 'Agenda (order of service)', 'oikode-ct-elementor' ),
 			'show_info'     => __( 'Description', 'oikode-ct-elementor' ),
-		], [ 'show_image', 'show_location', 'show_time', 'show_calendar', 'show_info' ] );
+		], [ 'show_image', 'show_location', 'show_time', 'show_calendar', 'show_info' ], [], true );
 		$this->add_design_controls();
 	}
 
@@ -63,6 +63,7 @@ class EventWidget extends BaseWidget {
 		],
 			$this->filter_atts( $s ),
 			$this->show_atts( $s, [ 'show_image', 'show_location', 'show_time', 'time_range', 'show_calendar', 'show_services', 'show_agenda', 'show_info' ] ),
+			$this->info_source_atts( $s ),
 			$this->design_atts( $s )
 		) );
 	}

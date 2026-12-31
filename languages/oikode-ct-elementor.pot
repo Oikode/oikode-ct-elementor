@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T16:44:27+00:00\n"
+"POT-Creation-Date: 2026-12-31T17:09:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: oikode-ct-elementor\n"
@@ -213,57 +213,81 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:197
+#: includes/widgets/class-okcte-base-widget.php:200
+msgid "Description source"
+msgstr ""
+
+#: includes/widgets/class-okcte-base-widget.php:203
+msgid "Both (default)"
+msgstr ""
+
+#: includes/widgets/class-okcte-base-widget.php:204
+msgid "Appointment only"
+msgstr ""
+
+#: includes/widgets/class-okcte-base-widget.php:205
+msgid "Event only"
+msgstr ""
+
+#: includes/widgets/class-okcte-base-widget.php:206
+msgid "Automatic (event, else appointment)"
+msgstr ""
+
+#: includes/widgets/class-okcte-base-widget.php:209
+msgid "Calendar appointment note or linked ChurchTools event description"
+msgstr ""
+
+#: includes/widgets/class-okcte-base-widget.php:217
 #: includes/widgets/class-okcte-legacy-events-widget.php:263
 msgid "Design"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:202
+#: includes/widgets/class-okcte-base-widget.php:222
 #: includes/widgets/class-okcte-legacy-events-widget.php:268
 msgid "Color mode"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:205
+#: includes/widgets/class-okcte-base-widget.php:225
 #: includes/widgets/class-okcte-legacy-events-widget.php:271
 msgid "Calendar colors"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:206
+#: includes/widgets/class-okcte-base-widget.php:226
 #: includes/widgets/class-okcte-legacy-events-widget.php:272
 msgid "Theme"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:207
+#: includes/widgets/class-okcte-base-widget.php:227
 #: includes/widgets/class-okcte-legacy-events-widget.php:273
 msgid "Custom"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:212
+#: includes/widgets/class-okcte-base-widget.php:232
 #: includes/widgets/class-okcte-legacy-events-widget.php:278
 msgid "Accent color"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:213
+#: includes/widgets/class-okcte-base-widget.php:233
 #: includes/widgets/class-okcte-legacy-events-widget.php:279
 msgid "Text color"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:214
+#: includes/widgets/class-okcte-base-widget.php:234
 #: includes/widgets/class-okcte-legacy-events-widget.php:280
 msgid "Background"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:223
+#: includes/widgets/class-okcte-base-widget.php:243
 #: includes/widgets/class-okcte-legacy-events-widget.php:289
 msgid "Corner radius (px)"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:227
+#: includes/widgets/class-okcte-base-widget.php:247
 #: includes/widgets/class-okcte-legacy-events-widget.php:293
 msgid "Gap (px)"
 msgstr ""
 
-#: includes/widgets/class-okcte-base-widget.php:232
+#: includes/widgets/class-okcte-base-widget.php:252
 #: includes/widgets/class-okcte-legacy-events-widget.php:297
 msgid "CSS class"
 msgstr ""

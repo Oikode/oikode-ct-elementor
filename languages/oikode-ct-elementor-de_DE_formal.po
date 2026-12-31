@@ -15,7 +15,7 @@ msgstr ""
 msgid "0 = full"
 msgstr "0 = vollständig"
 
-#: includes/widgets/class-okcte-base-widget.php:212
+#: includes/widgets/class-okcte-base-widget.php:232
 #: includes/widgets/class-okcte-legacy-events-widget.php:278
 msgid "Accent color"
 msgstr "Akzentfarbe"
@@ -40,12 +40,12 @@ msgstr "Automatisch (nächster Termin)"
 msgid "Autoplay (sec.)"
 msgstr "Autoplay (Sek.)"
 
-#: includes/widgets/class-okcte-base-widget.php:214
+#: includes/widgets/class-okcte-base-widget.php:234
 #: includes/widgets/class-okcte-legacy-events-widget.php:280
 msgid "Background"
 msgstr "Hintergrund"
 
-#: includes/widgets/class-okcte-base-widget.php:232
+#: includes/widgets/class-okcte-base-widget.php:252
 #: includes/widgets/class-okcte-legacy-events-widget.php:297
 msgid "CSS class"
 msgstr "CSS-Klasse"
@@ -56,7 +56,7 @@ msgstr "CSS-Klasse"
 msgid "Calendar"
 msgstr "Kalender"
 
-#: includes/widgets/class-okcte-base-widget.php:205
+#: includes/widgets/class-okcte-base-widget.php:225
 #: includes/widgets/class-okcte-legacy-events-widget.php:271
 msgid "Calendar colors"
 msgstr "Kalenderfarben"
@@ -119,7 +119,7 @@ msgstr "ChurchTools: Raster"
 msgid "ChurchTools: Groups"
 msgstr "ChurchTools: Gruppen"
 
-#: includes/widgets/class-okcte-base-widget.php:202
+#: includes/widgets/class-okcte-base-widget.php:222
 #: includes/widgets/class-okcte-legacy-events-widget.php:268
 msgid "Color mode"
 msgstr "Farbmodus"
@@ -145,7 +145,7 @@ msgstr "Spalten / Slides"
 msgid "Content"
 msgstr "Inhalt"
 
-#: includes/widgets/class-okcte-base-widget.php:223
+#: includes/widgets/class-okcte-base-widget.php:243
 #: includes/widgets/class-okcte-legacy-events-widget.php:289
 msgid "Corner radius (px)"
 msgstr "Eckenradius (px)"
@@ -165,7 +165,7 @@ msgstr "Countdown"
 msgid "Countdown style"
 msgstr "Countdown-Stil"
 
-#: includes/widgets/class-okcte-base-widget.php:207
+#: includes/widgets/class-okcte-base-widget.php:227
 #: includes/widgets/class-okcte-legacy-events-widget.php:273
 msgid "Custom"
 msgstr "Eigen"
@@ -189,7 +189,7 @@ msgstr "Tag"
 msgid "Description"
 msgstr "Beschreibung"
 
-#: includes/widgets/class-okcte-base-widget.php:197
+#: includes/widgets/class-okcte-base-widget.php:217
 #: includes/widgets/class-okcte-legacy-events-widget.php:263
 msgid "Design"
 msgstr "Design"
@@ -243,7 +243,7 @@ msgstr "Termin-Stil"
 msgid "Filter"
 msgstr "Filter"
 
-#: includes/widgets/class-okcte-base-widget.php:227
+#: includes/widgets/class-okcte-base-widget.php:247
 #: includes/widgets/class-okcte-legacy-events-widget.php:293
 msgid "Gap (px)"
 msgstr "Abstand (px)"
@@ -429,7 +429,7 @@ msgstr "Zwischenüberschriften"
 msgid "Tags"
 msgstr "Tags"
 
-#: includes/widgets/class-okcte-base-widget.php:213
+#: includes/widgets/class-okcte-base-widget.php:233
 #: includes/widgets/class-okcte-legacy-events-widget.php:279
 msgid "Text color"
 msgstr "Textfarbe"
@@ -438,7 +438,7 @@ msgstr "Textfarbe"
 msgid "Texts"
 msgstr "Texte"
 
-#: includes/widgets/class-okcte-base-widget.php:206
+#: includes/widgets/class-okcte-base-widget.php:226
 #: includes/widgets/class-okcte-legacy-events-widget.php:272
 msgid "Theme"
 msgstr "Theme"
@@ -564,3 +564,27 @@ msgstr "Agenda im Detail-Modal"
 #: includes/widgets/class-okcte-grid-widget.php:61
 msgid "Agenda (order of service)"
 msgstr "Agenda (Ablauf)"
+
+#: includes/widgets/class-okcte-base-widget.php:200
+msgid "Description source"
+msgstr "Beschreibungs-Quelle"
+
+#: includes/widgets/class-okcte-base-widget.php:203
+msgid "Both (default)"
+msgstr "Beide (Standard)"
+
+#: includes/widgets/class-okcte-base-widget.php:204
+msgid "Appointment only"
+msgstr "Nur Kalender-Termin"
+
+#: includes/widgets/class-okcte-base-widget.php:205
+msgid "Event only"
+msgstr "Nur Event"
+
+#: includes/widgets/class-okcte-base-widget.php:206
+msgid "Automatic (event, else appointment)"
+msgstr "Automatisch (Event, sonst Termin)"
+
+#: includes/widgets/class-okcte-base-widget.php:209
+msgid "Calendar appointment note or linked ChurchTools event description"
+msgstr "Bemerkung des Kalender-Termins oder Beschreibung des verknüpften ChurchTools-Events"

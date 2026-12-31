@@ -57,7 +57,7 @@ class CountdownWidget extends BaseWidget {
 			'show_services' => __( 'Services', 'oikode-ct-elementor' ),
 			'show_image'    => __( 'Image', 'oikode-ct-elementor' ),
 			'show_info'     => __( 'Description', 'oikode-ct-elementor' ),
-		], [ 'show_location', 'show_time', 'show_calendar', 'show_image', 'show_info' ] );
+		], [ 'show_location', 'show_time', 'show_calendar', 'show_image', 'show_info' ], [], true );
 		$this->add_design_controls();
 	}
 
@@ -69,6 +69,7 @@ class CountdownWidget extends BaseWidget {
 		],
 			$this->filter_atts( $s ),
 			$this->show_atts( $s, [ 'show_location', 'show_time', 'time_range', 'show_calendar', 'show_services', 'show_image', 'show_info' ] ),
+			$this->info_source_atts( $s ),
 			$this->design_atts( $s )
 		) );
 	}

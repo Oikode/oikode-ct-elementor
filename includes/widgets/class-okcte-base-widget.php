@@ -169,7 +169,7 @@ abstract class BaseWidget extends Widget_Base {
 	 * @param array $flags key => label
 	 * @param array $on    Keys, die standardmäßig an sind
 	 */
-	protected function add_show_controls( array $flags, array $on, array $conds = [] ): void {
+	protected function add_show_controls( array $flags, array $on, array $conds = [], bool $info_source = false ): void {
 		$cm = Controls_Manager::class;
 		$this->start_controls_section( 'display_section', [
 			'label' => __( 'Display', 'oikode-ct-elementor' ),
@@ -187,7 +187,27 @@ abstract class BaseWidget extends Widget_Base {
 			}
 			$this->add_control( $key, $ctl );
 		}
+		if ( $info_source ) {
+			$this->add_info_source_control();
+		}
 		$this->end_controls_section();
+	}
+
+	/** Beschreibungs-Quelle (info_source) als Select — in offener Sektion aufrufen. */
+	protected function add_info_source_control(): void {
+		$cm = Controls_Manager::class;
+		$this->add_control( 'info_source', [
+			'label'       => __( 'Description source', 'oikode-ct-elementor' ),
+			'type'        => $cm::SELECT,
+			'options'     => [
+				''            => __( 'Both (default)', 'oikode-ct-elementor' ),
+				'appointment' => __( 'Appointment only', 'oikode-ct-elementor' ),
+				'event'       => __( 'Event only', 'oikode-ct-elementor' ),
+				'auto'        => __( 'Automatic (event, else appointment)', 'oikode-ct-elementor' ),
+			],
+			'default'     => '',
+			'description' => __( 'Calendar appointment note or linked ChurchTools event description', 'oikode-ct-elementor' ),
+		] );
 	}
 
 	/** Design-Sektion (TAB_STYLE): Farbmodus, Farben, Radius, Gap, Klasse. */
@@ -277,6 +297,12 @@ abstract class BaseWidget extends Widget_Base {
 			$atts[ $f ] = '1' === (string) ( $s[ $f ] ?? '' ) ? '1' : '0';
 		}
 		return $atts;
+	}
+
+	/** info_source-Attribut (nur valide Werte durchreichen; '' = Shortcode-Default). */
+	protected function info_source_atts( array $s ): array {
+		$v = strtolower( (string) ( $s['info_source'] ?? '' ) );
+		return in_array( $v, [ 'appointment', 'event', 'both', 'auto' ], true ) ? [ 'info_source' => $v ] : [];
 	}
 
 	/** Design-Attribute (Farbmodus, Farben, Radius, Gap, Klasse). */

@@ -82,6 +82,7 @@ class CalendarWidget extends BaseWidget {
 			'description'  => __( 'In detail modal, when coordinates exist', 'oikode-ct-elementor' ),
 			'condition'    => [ 'event_info' => [ 'click', 'icon' ] ],
 		] );
+		$this->add_info_source_control();
 		$this->end_controls_section();
 
 		$this->add_filter_controls( false, true );
@@ -96,6 +97,7 @@ class CalendarWidget extends BaseWidget {
 		],
 			$this->filter_atts( $s ),
 			$this->show_atts( $s, [ 'time_range', 'show_calendar', 'show_services', 'show_agenda', 'show_map', 'show_filter' ] ),
+			$this->info_source_atts( $s ),
 			$this->design_atts( $s )
 		) );
 	}
