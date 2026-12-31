@@ -87,6 +87,8 @@ final class Plugin {
 			Widgets\CarouselWidget::class,
 			Widgets\CountdownWidget::class,
 			Widgets\AgendaWidget::class,
+			Widgets\BeitraegeWidget::class,
+			Widgets\BeitragWidget::class,
 			Widgets\GroupsWidget::class,
 			Widgets\PresetWidget::class,
 			Widgets\LegacyEventsWidget::class,

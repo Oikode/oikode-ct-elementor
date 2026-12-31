@@ -83,6 +83,28 @@ abstract class BaseWidget extends Widget_Base {
 		return $out;
 	}
 
+	/** Beitrags-Gruppen (ct_gruppe-Term-Slugs) für den Beiträge-Filter. */
+	protected static function post_group_options(): array {
+		$out = [];
+		if ( function_exists( 'okcts_get_post_groups' ) ) {
+			foreach ( okcts_get_post_groups() as $g ) {
+				$out[ $g['id'] ] = $g['name'];
+			}
+		}
+		return $out;
+	}
+
+	/** Importierte Beiträge für den Einzel-Teaser-Picker. */
+	protected static function post_options(): array {
+		$out = [];
+		if ( function_exists( 'okcts_get_posts' ) ) {
+			foreach ( okcts_get_posts() as $p ) {
+				$out[ (string) $p['id'] ] = $p['label'];
+			}
+		}
+		return $out;
+	}
+
 	/* ---------------------------------------------------------------
 	 * Gemeinsame Control-Blöcke.
 	 * ------------------------------------------------------------- */
