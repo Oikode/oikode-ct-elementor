@@ -67,6 +67,13 @@ class CalendarWidget extends BaseWidget {
 			'return_value' => '1',
 			'default'      => '1',
 		] );
+		$this->add_control( 'show_agenda', [
+			'label'        => __( 'Agenda in detail modal', 'oikode-ct-elementor' ),
+			'type'         => $cm::SWITCHER,
+			'return_value' => '1',
+			'default'      => '',
+			'condition'    => [ 'event_info' => [ 'click', 'icon' ] ],
+		] );
 		$this->add_control( 'show_map', [
 			'label'        => __( 'Map (OpenStreetMap)', 'oikode-ct-elementor' ),
 			'type'         => $cm::SWITCHER,
@@ -88,7 +95,7 @@ class CalendarWidget extends BaseWidget {
 			'event_info' => (string) ( $s['event_info'] ?? '' ),
 		],
 			$this->filter_atts( $s ),
-			$this->show_atts( $s, [ 'time_range', 'show_calendar', 'show_services', 'show_map', 'show_filter' ] ),
+			$this->show_atts( $s, [ 'time_range', 'show_calendar', 'show_services', 'show_agenda', 'show_map', 'show_filter' ] ),
 			$this->design_atts( $s )
 		) );
 	}

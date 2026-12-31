@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Oikode ChurchTools Suite – Elementor 0.3.12\n"
+"Project-Id-Version: Oikode ChurchTools Suite – Elementor 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/oikode-ct-elementor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T17:45:07+00:00\n"
+"POT-Creation-Date: 2026-12-31T16:44:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: oikode-ct-elementor\n"
@@ -164,7 +164,7 @@ msgstr ""
 
 #: includes/widgets/class-okcte-base-widget.php:119
 #: includes/widgets/class-okcte-carousel-widget.php:74
-#: includes/widgets/class-okcte-grid-widget.php:63
+#: includes/widgets/class-okcte-grid-widget.php:64
 #: includes/widgets/class-okcte-legacy-events-widget.php:188
 #: includes/widgets/class-okcte-legacy-events-widget.php:240
 msgid "Tags"
@@ -329,10 +329,14 @@ msgid "Services in detail modal"
 msgstr ""
 
 #: includes/widgets/class-okcte-calendar-widget.php:71
+msgid "Agenda in detail modal"
+msgstr ""
+
+#: includes/widgets/class-okcte-calendar-widget.php:78
 msgid "Map (OpenStreetMap)"
 msgstr ""
 
-#: includes/widgets/class-okcte-calendar-widget.php:75
+#: includes/widgets/class-okcte-calendar-widget.php:82
 msgid "In detail modal, when coordinates exist"
 msgstr ""
 
@@ -390,8 +394,8 @@ msgstr ""
 #: includes/widgets/class-okcte-carousel-widget.php:72
 #: includes/widgets/class-okcte-countdown-widget.php:58
 #: includes/widgets/class-okcte-event-widget.php:46
-#: includes/widgets/class-okcte-events-widget.php:61
-#: includes/widgets/class-okcte-grid-widget.php:61
+#: includes/widgets/class-okcte-events-widget.php:62
+#: includes/widgets/class-okcte-grid-widget.php:62
 #: includes/widgets/class-okcte-groups-widget.php:66
 #: includes/widgets/class-okcte-legacy-events-widget.php:238
 msgid "Image"
@@ -399,9 +403,9 @@ msgstr ""
 
 #: includes/widgets/class-okcte-carousel-widget.php:73
 #: includes/widgets/class-okcte-countdown-widget.php:59
-#: includes/widgets/class-okcte-event-widget.php:52
-#: includes/widgets/class-okcte-events-widget.php:62
-#: includes/widgets/class-okcte-grid-widget.php:62
+#: includes/widgets/class-okcte-event-widget.php:53
+#: includes/widgets/class-okcte-events-widget.php:63
+#: includes/widgets/class-okcte-grid-widget.php:63
 #: includes/widgets/class-okcte-groups-widget.php:67
 #: includes/widgets/class-okcte-legacy-events-widget.php:239
 msgid "Description"
@@ -435,6 +439,12 @@ msgstr ""
 
 #: includes/widgets/class-okcte-event-widget.php:21
 msgid "ChurchTools: Event"
+msgstr ""
+
+#: includes/widgets/class-okcte-event-widget.php:52
+#: includes/widgets/class-okcte-events-widget.php:61
+#: includes/widgets/class-okcte-grid-widget.php:61
+msgid "Agenda (order of service)"
 msgstr ""
 
 #: includes/widgets/class-okcte-events-widget.php:21

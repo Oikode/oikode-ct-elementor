@@ -181,9 +181,9 @@ msgstr "Tag"
 
 #: includes/widgets/class-okcte-carousel-widget.php:73
 #: includes/widgets/class-okcte-countdown-widget.php:59
-#: includes/widgets/class-okcte-event-widget.php:52
-#: includes/widgets/class-okcte-events-widget.php:62
-#: includes/widgets/class-okcte-grid-widget.php:62
+#: includes/widgets/class-okcte-event-widget.php:53
+#: includes/widgets/class-okcte-events-widget.php:63
+#: includes/widgets/class-okcte-grid-widget.php:63
 #: includes/widgets/class-okcte-groups-widget.php:67
 #: includes/widgets/class-okcte-legacy-events-widget.php:239
 msgid "Description"
@@ -284,8 +284,8 @@ msgstr "Lieder hervorheben"
 #: includes/widgets/class-okcte-carousel-widget.php:72
 #: includes/widgets/class-okcte-countdown-widget.php:58
 #: includes/widgets/class-okcte-event-widget.php:46
-#: includes/widgets/class-okcte-events-widget.php:61
-#: includes/widgets/class-okcte-grid-widget.php:61
+#: includes/widgets/class-okcte-events-widget.php:62
+#: includes/widgets/class-okcte-grid-widget.php:62
 #: includes/widgets/class-okcte-groups-widget.php:66
 #: includes/widgets/class-okcte-legacy-events-widget.php:238
 msgid "Image"
@@ -295,7 +295,7 @@ msgstr "Bild"
 msgid "In day view/tooltip"
 msgstr "In Tagesansicht/Tooltip"
 
-#: includes/widgets/class-okcte-calendar-widget.php:75
+#: includes/widgets/class-okcte-calendar-widget.php:82
 msgid "In detail modal, when coordinates exist"
 msgstr "Im Detail-Modal, wenn Koordinaten vorhanden"
 
@@ -330,7 +330,7 @@ msgstr "Liste"
 msgid "Location"
 msgstr "Ort"
 
-#: includes/widgets/class-okcte-calendar-widget.php:71
+#: includes/widgets/class-okcte-calendar-widget.php:78
 msgid "Map (OpenStreetMap)"
 msgstr "Karte (OpenStreetMap)"
 
@@ -423,7 +423,7 @@ msgstr "Zwischenüberschriften"
 
 #: includes/widgets/class-okcte-base-widget.php:119
 #: includes/widgets/class-okcte-carousel-widget.php:74
-#: includes/widgets/class-okcte-grid-widget.php:63
+#: includes/widgets/class-okcte-grid-widget.php:64
 #: includes/widgets/class-okcte-legacy-events-widget.php:188
 #: includes/widgets/class-okcte-legacy-events-widget.php:240
 msgid "Tags"
@@ -554,3 +554,13 @@ msgstr "Presets unter ChurchTools → Shortcodes → Presets verwalten."
 #: includes/widgets/class-okcte-preset-widget.php:51
 msgid "— Choose preset —"
 msgstr "— Preset wählen —"
+
+#: includes/widgets/class-okcte-calendar-widget.php:71
+msgid "Agenda in detail modal"
+msgstr "Agenda im Detail-Modal"
+
+#: includes/widgets/class-okcte-event-widget.php:52
+#: includes/widgets/class-okcte-events-widget.php:61
+#: includes/widgets/class-okcte-grid-widget.php:61
+msgid "Agenda (order of service)"
+msgstr "Agenda (Ablauf)"

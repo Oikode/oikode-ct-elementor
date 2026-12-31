@@ -58,6 +58,7 @@ class EventsWidget extends BaseWidget {
 			'show_time'     => __( 'Time', 'oikode-ct-elementor' ),
 			'show_calendar' => __( 'Calendar name', 'oikode-ct-elementor' ),
 			'show_services' => __( 'Services', 'oikode-ct-elementor' ),
+			'show_agenda'   => __( 'Agenda (order of service)', 'oikode-ct-elementor' ),
 			'show_image'    => __( 'Image', 'oikode-ct-elementor' ),
 			'show_info'     => __( 'Description', 'oikode-ct-elementor' ),
 		], [ 'show_map', 'show_location', 'show_time', 'show_calendar', 'show_info' ],
@@ -74,7 +75,7 @@ class EventsWidget extends BaseWidget {
 			'event_info'      => (string) ( $s['event_info'] ?? '' ),
 		],
 			$this->filter_atts( $s ),
-			$this->show_atts( $s, [ 'show_map', 'time_range', 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_image', 'show_info' ] ),
+			$this->show_atts( $s, [ 'show_map', 'time_range', 'show_location', 'show_time', 'show_calendar', 'show_services', 'show_agenda', 'show_image', 'show_info' ] ),
 			$this->design_atts( $s )
 		) );
 	}
