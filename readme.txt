@@ -3,7 +3,7 @@ Contributors: oikode
 Tags: churchtools, elementor, events, calendar
 Requires at least: 6.4
 Requires PHP: 8.2
-Stable tag: 1.2.0.0
+Stable tag: 1.1.0.0
 License: GPLv3 or later
 
 Elementor-Widgets für die Oikode ChurchTools Integration Suite – Termine, Kalender, Ablauf und Gruppen direkt in Elementor.
@@ -17,10 +17,6 @@ Die Ausgabe entspricht den Blöcken und Shortcodes der Suite (gleiche Daten, gle
 Benötigt: Elementor + Oikode ChurchTools Integration Suite (aktiv).
 
 == Changelog ==
-
-= 1.2.0.0 =
-
-* Neue Widgets „ChurchTools: Beitraege“ (Raster/Liste/Karussell mit Pagination, Offset, Bildverhaeltnis, Empty-State) und „ChurchTools: Beitrag“ (Einzel-Teaser) — erfordert ct-suite >= 1.3.0.0
 
 = 1.1.0.0 =
 * Neu: „Beschreibungs-Quelle" (info_source) in den Widgets Termine, Raster, Kalender, Termin und Countdown — steuert, ob die Bemerkung des Kalender-Termins und/oder die Beschreibung des verknuepften ChurchTools-Events angezeigt wird
