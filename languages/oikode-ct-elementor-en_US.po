@@ -27,11 +27,11 @@ msgstr "Elementor-Widgets für die Oikode ChurchTools Integration Suite – Term
 msgid "Oikode"
 msgstr "Oikode"
 
-#: includes/class-okcte-plugin.php:112
+#: includes/class-okcte-plugin.php:116
 msgid "Oikode ChurchTools Suite – Elementor:"
 msgstr "Oikode ChurchTools Suite – Elementor:"
 
-#: includes/class-okcte-plugin.php:113
+#: includes/class-okcte-plugin.php:117
 msgid "This widget requires the “Oikode ChurchTools Integration Suite” plugin (oikode-ct-suite)."
 msgstr "This widget requires the “Oikode ChurchTools Integration Suite” plugin (oikode-ct-suite)."
 
@@ -48,6 +48,8 @@ msgstr "ChurchTools: Agenda"
 #: includes/widgets/class-okcte-grid-widget.php:32
 #: includes/widgets/class-okcte-groups-widget.php:36
 #: includes/widgets/class-okcte-legacy-events-widget.php:49
+#: includes/widgets/class-okcte-post-widget.php:43
+#: includes/widgets/class-okcte-posts-base.php:44
 msgid "Content"
 msgstr "Content"
 
@@ -208,16 +210,20 @@ msgstr "Info mode"
 
 #: includes/widgets/class-okcte-base-widget.php:175
 #: includes/widgets/class-okcte-legacy-events-widget.php:228
+#: includes/widgets/class-okcte-post-widget.php:64
+#: includes/widgets/class-okcte-posts-base.php:132
 msgid "Display"
 msgstr "Display"
 
 #: includes/widgets/class-okcte-base-widget.php:217
 #: includes/widgets/class-okcte-legacy-events-widget.php:263
+#: includes/widgets/class-okcte-posts-base.php:204
 msgid "Design"
 msgstr "Design"
 
 #: includes/widgets/class-okcte-base-widget.php:222
 #: includes/widgets/class-okcte-legacy-events-widget.php:268
+#: includes/widgets/class-okcte-posts-base.php:208
 msgid "Color mode"
 msgstr "Color mode"
 
@@ -228,16 +234,19 @@ msgstr "Calendar colors"
 
 #: includes/widgets/class-okcte-base-widget.php:226
 #: includes/widgets/class-okcte-legacy-events-widget.php:272
+#: includes/widgets/class-okcte-posts-base.php:211
 msgid "Theme"
 msgstr "Theme"
 
 #: includes/widgets/class-okcte-base-widget.php:227
 #: includes/widgets/class-okcte-legacy-events-widget.php:273
+#: includes/widgets/class-okcte-posts-base.php:213
 msgid "Custom"
 msgstr "Custom"
 
 #: includes/widgets/class-okcte-base-widget.php:232
 #: includes/widgets/class-okcte-legacy-events-widget.php:278
+#: includes/widgets/class-okcte-posts-base.php:218
 msgid "Accent color"
 msgstr "Accent color"
 
@@ -253,16 +262,19 @@ msgstr "Background"
 
 #: includes/widgets/class-okcte-base-widget.php:243
 #: includes/widgets/class-okcte-legacy-events-widget.php:289
+#: includes/widgets/class-okcte-posts-base.php:223
 msgid "Corner radius (px)"
 msgstr "Corner radius (px)"
 
 #: includes/widgets/class-okcte-base-widget.php:247
 #: includes/widgets/class-okcte-legacy-events-widget.php:293
+#: includes/widgets/class-okcte-posts-base.php:227
 msgid "Gap (px)"
 msgstr "Gap (px)"
 
 #: includes/widgets/class-okcte-base-widget.php:252
 #: includes/widgets/class-okcte-legacy-events-widget.php:297
+#: includes/widgets/class-okcte-posts-base.php:231
 msgid "CSS class"
 msgstr "CSS class"
 
@@ -392,6 +404,7 @@ msgstr "Time"
 #: includes/widgets/class-okcte-grid-widget.php:62
 #: includes/widgets/class-okcte-groups-widget.php:66
 #: includes/widgets/class-okcte-legacy-events-widget.php:238
+#: includes/widgets/class-okcte-posts-base.php:155
 msgid "Image"
 msgstr "Image"
 
@@ -450,6 +463,7 @@ msgstr "ChurchTools: Grid"
 
 #: includes/widgets/class-okcte-grid-widget.php:42
 #: includes/widgets/class-okcte-groups-widget.php:57
+#: includes/widgets/class-okcte-posts-base.php:147
 msgid "Columns"
 msgstr "Columns"
 
@@ -458,6 +472,9 @@ msgid "ChurchTools: Groups"
 msgstr "ChurchTools: Groups"
 
 #: includes/widgets/class-okcte-groups-widget.php:40
+#: includes/widgets/class-okcte-post-widget.php:54
+#: includes/widgets/class-okcte-posts-base.php:95
+#: includes/widgets/class-okcte-posts-base.php:99
 msgid "Groups"
 msgstr "Groups"
 
@@ -558,13 +575,13 @@ msgstr "— Choose preset —"
 
 #: includes/widgets/class-okcte-calendar-widget.php:71
 msgid "Agenda in detail modal"
-msgstr ""
+msgstr "Agenda in detail modal"
 
 #: includes/widgets/class-okcte-event-widget.php:52
 #: includes/widgets/class-okcte-events-widget.php:61
 #: includes/widgets/class-okcte-grid-widget.php:61
 msgid "Agenda (order of service)"
-msgstr ""
+msgstr "Agenda (order of service)"
 
 #: includes/widgets/class-okcte-base-widget.php:200
 msgid "Description source"
@@ -589,3 +606,167 @@ msgstr "Automatic (event, else appointment)"
 #: includes/widgets/class-okcte-base-widget.php:209
 msgid "Calendar appointment note or linked ChurchTools event description"
 msgstr "Calendar appointment note or linked ChurchTools event description"
+
+#: includes/widgets/class-okcte-post-widget.php:21
+msgid "ChurchTools: Post"
+msgstr "ChurchTools: Post"
+
+#: includes/widgets/class-okcte-post-widget.php:47
+msgid "Post"
+msgstr "Post"
+
+#: includes/widgets/class-okcte-post-widget.php:49
+msgid "Newest post"
+msgstr "Newest post"
+
+#: includes/widgets/class-okcte-post-widget.php:59
+msgid "Only applies with “Newest post”"
+msgstr "Only applies with “Newest post”"
+
+#: includes/widgets/class-okcte-post-widget.php:68
+#: includes/widgets/class-okcte-posts-base.php:136
+msgid "Card style"
+msgstr "Card style"
+
+#: includes/widgets/class-okcte-post-widget.php:71
+#: includes/widgets/class-okcte-posts-base.php:139
+msgid "Card"
+msgstr "Card"
+
+#: includes/widgets/class-okcte-post-widget.php:72
+#: includes/widgets/class-okcte-posts-base.php:140
+msgid "Overlay"
+msgstr "Overlay"
+
+#: includes/widgets/class-okcte-post-widget.php:77
+#: includes/widgets/class-okcte-posts-base.php:168
+msgid "Image ratio"
+msgstr "Image ratio"
+
+#: includes/widgets/class-okcte-post-widget.php:83
+#: includes/widgets/class-okcte-posts-base.php:174
+msgid "Original"
+msgstr "Original"
+
+#: includes/widgets/class-okcte-post-widget.php:88
+#: includes/widgets/class-okcte-posts-base.php:156
+msgid "Date"
+msgstr "Date"
+
+#: includes/widgets/class-okcte-post-widget.php:89
+#: includes/widgets/class-okcte-posts-base.php:157
+msgid "Group"
+msgstr "Group"
+
+#: includes/widgets/class-okcte-post-widget.php:90
+#: includes/widgets/class-okcte-posts-base.php:158
+msgid "Excerpt"
+msgstr "Excerpt"
+
+#: includes/widgets/class-okcte-post-widget.php:100
+#: includes/widgets/class-okcte-posts-base.php:180
+msgid "Excerpt words"
+msgstr "Excerpt words"
+
+#: includes/widgets/class-okcte-post-widget.php:106
+#: includes/widgets/class-okcte-posts-base.php:186
+msgid "Title tag"
+msgstr "Title tag"
+
+#: includes/widgets/class-okcte-post-widget.php:112
+#: includes/widgets/class-okcte-posts-base.php:192
+msgid "Read more"
+msgstr "Read more"
+
+#: includes/widgets/class-okcte-post-widget.php:115
+#: includes/widgets/class-okcte-posts-base.php:195
+msgid "0 = off, 1 = default text, text = custom label"
+msgstr "0 = off, 1 = default text, text = custom label"
+
+#: includes/widgets/class-okcte-posts-base.php:48
+msgid "Heading (optional)"
+msgstr "Heading (optional)"
+
+#: includes/widgets/class-okcte-posts-base.php:53
+msgid "Sorting"
+msgstr "Sorting"
+
+#: includes/widgets/class-okcte-posts-base.php:56
+msgid "Newest first"
+msgstr "Newest first"
+
+#: includes/widgets/class-okcte-posts-base.php:57
+msgid "Oldest first"
+msgstr "Oldest first"
+
+#: includes/widgets/class-okcte-posts-base.php:62
+msgid "Number of posts"
+msgstr "Number of posts"
+
+#: includes/widgets/class-okcte-posts-base.php:67
+msgid "Offset"
+msgstr "Offset"
+
+#: includes/widgets/class-okcte-posts-base.php:70
+msgid "Skip the first N posts"
+msgstr "Skip the first N posts"
+
+#: includes/widgets/class-okcte-posts-base.php:73
+msgid "Numbered pagination"
+msgstr "Numbered pagination"
+
+#: includes/widgets/class-okcte-posts-base.php:78
+msgid "Archive link"
+msgstr "Archive link"
+
+#: includes/widgets/class-okcte-posts-base.php:81
+msgid "„All posts →“ below the list"
+msgstr "„All posts →“ below the list"
+
+#: includes/widgets/class-okcte-posts-base.php:85
+msgid "Autoplay (seconds)"
+msgstr "Autoplay (seconds)"
+
+#: includes/widgets/class-okcte-posts-base.php:88
+msgid "0 = off"
+msgstr "0 = off"
+
+#: includes/widgets/class-okcte-posts-base.php:104
+msgid "Empty = all groups"
+msgstr "Empty = all groups"
+
+#: includes/widgets/class-okcte-posts-base.php:110
+msgid "Filter bar"
+msgstr "Filter bar"
+
+#: includes/widgets/class-okcte-posts-base.php:114
+msgid "Group dropdown"
+msgstr "Group dropdown"
+
+#: includes/widgets/class-okcte-posts-base.php:119
+msgid "Search field"
+msgstr "Search field"
+
+#: includes/widgets/class-okcte-posts-base.php:124
+msgid "Sort dropdown"
+msgstr "Sort dropdown"
+
+#: includes/widgets/class-okcte-posts-base.php:141
+msgid "Minimal"
+msgstr "Minimal"
+
+#: includes/widgets/class-okcte-posts-base.php:212
+msgid "Group colors"
+msgstr "Group colors"
+
+#: includes/widgets/class-okcte-posts-carousel-widget.php:19
+msgid "ChurchTools: Posts carousel"
+msgstr "ChurchTools: Posts carousel"
+
+#: includes/widgets/class-okcte-posts-grid-widget.php:19
+msgid "ChurchTools: Posts grid"
+msgstr "ChurchTools: Posts grid"
+
+#: includes/widgets/class-okcte-posts-list-widget.php:19
+msgid "ChurchTools: Posts list"
+msgstr "ChurchTools: Posts list"

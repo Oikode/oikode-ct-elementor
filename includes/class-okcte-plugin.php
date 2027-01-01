@@ -88,6 +88,10 @@ final class Plugin {
 			Widgets\CountdownWidget::class,
 			Widgets\AgendaWidget::class,
 			Widgets\GroupsWidget::class,
+			Widgets\PostsListWidget::class,
+			Widgets\PostsGridWidget::class,
+			Widgets\PostsCarouselWidget::class,
+			Widgets\PostWidget::class,
 			Widgets\PresetWidget::class,
 			Widgets\LegacyEventsWidget::class,
 		] as $cls ) {
